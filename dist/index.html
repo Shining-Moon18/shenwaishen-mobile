@@ -1,0 +1,2657 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f9f7fd" />
+    <title>身外身 · 随身知识库</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #29213d;
+        --muted: #6c637c;
+        --purple: #68439d;
+        --line: #e5deec;
+        --paper: #fbf9fc;
+        font:
+          16px/1.5 "Inter",
+          "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: #e9e5ef;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #8452bf;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      input,
+      textarea,
+      select {
+        border: 1px solid #cfc3d9;
+        border-radius: 12px;
+        padding: 10px;
+        background: #fffdff;
+        width: 100%;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 85px;
+        display: block;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 1.78rem;
+        letter-spacing: -0.055em;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 1.18rem;
+      }
+      h3 {
+        font-size: 1rem;
+      }
+      .fine,
+      small {
+        font-size: 0.81rem;
+        color: var(--muted);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .wrap {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .app {
+        max-width: 490px;
+        margin: 0 auto;
+        background: var(--paper);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        isolation: isolate;
+        box-shadow: 0 0 68px #3e215c15;
+        overflow: hidden;
+        padding-top: env(safe-area-inset-top);
+      }
+      header {
+        height: 54px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 1.02rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+      }
+      .brandmark {
+        position: relative;
+        width: 23px;
+        height: 24px;
+        display: inline-block;
+        transform: rotate(-20deg);
+      }
+      .brandmark:before,
+      .brandmark:after {
+        content: "";
+        position: absolute;
+        border: 2px solid var(--purple);
+        border-radius: 60% 45%;
+        width: 12px;
+        height: 16px;
+        left: 0;
+        top: 2px;
+      }
+      .brandmark:after {
+        left: 9px;
+        top: 5px;
+        background: #c7adef88;
+      }
+      .iconbtn {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      .icon {
+        width: 21px;
+        height: 21px;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .steps {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+        flex: none;
+      }
+      .steps i {
+        height: 4px;
+        width: 14px;
+        border-radius: 9px;
+        background: #dcd4e7;
+        transition: 0.18s;
+      }
+      .steps i.on {
+        width: 30px;
+        background: #8b68b4;
+        height: 5px;
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        padding: 0 17px 16px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 5px 12px max(6px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        background: #fdfbfe;
+        flex: none;
+      }
+      nav button {
+        color: #746b80;
+        font-size: 0.81rem;
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        padding: 5px;
+      }
+      nav button.current {
+        color: #5c328f;
+        font-weight: 750;
+      }
+      nav button span {
+        width: 55px;
+        border-radius: 18px;
+        padding: 2px;
+      }
+      nav button.current span {
+        background: #eadff7;
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #d1bfdf;
+        border-radius: 24px;
+        height: clamp(140px, 24dvh, 222px);
+        background:
+          radial-gradient(ellipse at 55% 80%, #f4ebff 0%, transparent 58%),
+          linear-gradient(130deg, #e8dff4, #d6c3ec);
+        isolation: isolate;
+      }
+      .stage:before,
+      .wheel:before {
+        position: absolute;
+        content: "";
+        inset: 0;
+        background-image: radial-gradient(#80619e40 0.8px, transparent 0.8px);
+        background-size: 11px 11px;
+        mask-image: linear-gradient(100deg, #000, transparent 80%);
+        pointer-events: none;
+      }
+      .stagehead,
+      .stagefoot {
+        position: absolute;
+        z-index: 2;
+        left: 15px;
+        right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .stagehead {
+        top: 10px;
+        font-weight: 750;
+      }
+      .stagefoot {
+        bottom: 9px;
+        font-size: 0.76rem;
+        color: #584267;
+      }
+      .status {
+        font-size: 0.76rem;
+        border: 1px solid #a992bc;
+        background: #f7effa99;
+        border-radius: 20px;
+        padding: 2px 9px;
+        color: #553d69;
+      }
+      .stagepic {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 210px;
+        height: 112px;
+        transform: translate(-50%, -45%);
+      }
+      .orbit {
+        position: absolute;
+        border: 1px solid #9367ab80;
+        border-radius: 50%;
+        width: 205px;
+        height: 60px;
+        left: 2px;
+        top: 36px;
+        transform: rotate(-13deg);
+      }
+      .orbit.second {
+        height: 74px;
+        transform: rotate(16deg);
+        border-style: dashed;
+        opacity: 0.55;
+      }
+      .starlet {
+        position: absolute;
+        color: #785197;
+        font-size: 22px;
+        left: 14px;
+        top: 40px;
+      }
+      .starlet.two {
+        left: auto;
+        right: 10px;
+        top: 14px;
+        color: #96761f;
+        font-size: 20px;
+      }
+      .shadow {
+        position: absolute;
+        width: 88px;
+        height: 10px;
+        background: #8054a93d;
+        filter: blur(3px);
+        border-radius: 50%;
+        left: 65px;
+        bottom: 2px;
+      }
+      .brain {
+        position: absolute;
+        width: 112px;
+        height: 64px;
+        left: 49px;
+        top: 27px;
+        background: linear-gradient(165deg, #d8b8f6 2%, #bc91db 58%, #a779ce);
+        border: 2px solid #67428c;
+        border-radius: 53% 48% 40% 37% / 64% 62% 42% 42%;
+        transform: rotate(-7deg);
+        box-shadow:
+          inset 0 -6px 0 #a578c5,
+          1px 3px 0 #78539933;
+        animation: bob 4s ease-in-out infinite;
+      }
+      .brain:before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 25px;
+        border-top: 3px solid #78569b;
+        width: 31px;
+        height: 18px;
+        border-radius: 60%;
+        transform: rotate(-26deg);
+      }
+      .brain:after {
+        content: "";
+        position: absolute;
+        left: 33px;
+        top: 15px;
+        border-top: 3px solid #78569b;
+        width: 34px;
+        height: 19px;
+        border-radius: 60%;
+        transform: rotate(-23deg);
+      }
+      .eyes {
+        position: absolute;
+        left: 70px;
+        top: 31px;
+        width: 4px;
+        height: 6px;
+        background: #3c2a50;
+        border-radius: 50%;
+        box-shadow: 17px 0 #3c2a50;
+      }
+      .smile {
+        position: absolute;
+        left: 77px;
+        top: 39px;
+        width: 9px;
+        height: 5px;
+        border-bottom: 2px solid #53345f;
+        border-radius: 50%;
+      }
+      .blush {
+        position: absolute;
+        left: 64px;
+        top: 40px;
+        width: 9px;
+        height: 4px;
+        background: #e9a9c0;
+        border-radius: 50%;
+        box-shadow: 28px -1px #e9a9c0;
+      }
+      .thinking .brain {
+        animation: bob 0.42s infinite alternate;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-5px) rotate(-4deg);
+        }
+      }
+      .bridge {
+        display: flex;
+        align-items: center;
+        height: 14px;
+        position: relative;
+        justify-content: center;
+      }
+      .bridge:before {
+        content: "";
+        width: 52%;
+        border: 2px solid #d3c2e0;
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        height: 6px;
+        align-self: flex-end;
+      }
+      .bridge:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        height: 7px;
+        border-left: 2px solid #d3c2e0;
+      }
+      .slots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .slot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border: 1px solid #e4c799;
+        border-radius: 14px;
+        text-align: left;
+        background: #fff0d2;
+        min-height: 56px;
+      }
+      .slot:last-child {
+        border-color: #e5c4cd;
+        background: #fce5e9;
+      }
+      .slot strong,
+      .slot small {
+        display: block;
+      }
+      .slot small {
+        font-size: 0.75rem;
+        color: #695c64;
+      }
+      .role {
+        flex: none;
+        width: 31px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+      }
+      .ear {
+        width: 22px;
+        height: 29px;
+        border: 2px solid #8c5d22;
+        background: #ffc361;
+        transform: rotate(26deg);
+        border-radius: 55% 60% 65% 45%;
+        display: grid;
+        place-items: center;
+      }
+      .ear:before {
+        content: "";
+        width: 9px;
+        height: 12px;
+        border: 2px solid #a36a27;
+        border-bottom: 0;
+        border-left: 0;
+        border-radius: 60%;
+      }
+      .mouth {
+        width: 28px;
+        height: 17px;
+        background: #e17b88;
+        border: 2px solid #a24e65;
+        border-radius: 53% 43% 58% 53%;
+        transform: rotate(-9deg);
+        display: grid;
+        place-items: center;
+      }
+      .mouth:before {
+        content: "";
+        width: 16px;
+        height: 6px;
+        background: #fff2ef;
+        border-radius: 0 0 80% 70%;
+      }
+      .capture {
+        margin-top: 13px;
+      }
+      .row,
+      .sectionhead,
+      .actions,
+      .toolbar,
+      .crumbs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .row,
+      .sectionhead {
+        justify-content: space-between;
+      }
+      .sectionhead {
+        margin: 17px 0 9px;
+      }
+      .switch {
+        display: flex;
+        border: 1px solid #dad1e2;
+        background: #eee9f2;
+        padding: 2px;
+        border-radius: 20px;
+      }
+      .switch button {
+        border-radius: 18px;
+        font-size: 0.79rem;
+        padding: 5px 11px;
+      }
+      .switch button[aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 4px #37204a20;
+        color: #5b3583;
+        font-weight: 700;
+      }
+      .editor {
+        margin: 8px 0;
+        background: white;
+        border: 1px solid #cfc4d9;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .editor textarea {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        min-height: 65px;
+        height: clamp(65px, 10dvh, 105px);
+        padding: 12px 13px 4px;
+      }
+      .editorbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 5px;
+      }
+      .textbtn {
+        color: var(--purple);
+        padding: 7px 6px;
+        font-size: 0.87rem;
+        font-weight: 650;
+      }
+      .textbtn .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      .actions > * {
+        flex: 1;
+      }
+      .btn {
+        min-height: 42px;
+        padding: 8px 13px;
+        border-radius: 12px;
+        border: 1px solid #d5cadf;
+        background: white;
+        font-weight: 650;
+        font-size: 0.9rem;
+      }
+      .primary {
+        background: var(--purple);
+        color: white;
+        border-color: var(--purple);
+      }
+      .gold {
+        background: #fff2d6;
+        border-color: #e5cb97;
+        color: #694e24;
+      }
+      .btn .icon {
+        width: 17px;
+        height: 17px;
+        margin-right: 4px;
+      }
+      .screenhead {
+        padding: 7px 1px 13px;
+      }
+      .screenhead p {
+        margin-top: 4px;
+      }
+      .inkgold {
+        color: #845d1b;
+      }
+      .empty {
+        border: 1px dashed #cfc3d8;
+        border-radius: 16px;
+        padding: 20px 15px;
+        text-align: center;
+        color: var(--muted);
+        background: #ffffff70;
+      }
+      .empty p {
+        font-size: 0.88rem;
+        margin: 5px 0;
+      }
+      .empty .icon {
+        width: 26px;
+        height: 26px;
+      }
+      .idea-cover {
+        background: #fff3d9;
+        border: 1px solid #e7d2a9;
+        border-radius: 22px;
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .idea-cover:after {
+        content: "✦";
+        position: absolute;
+        right: 22px;
+        top: -25px;
+        font-family: Georgia, serif;
+        font-size: 99px;
+        color: #e4ad4960;
+        transform: rotate(12deg);
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+        padding: 12px 14px;
+        margin: 8px 0;
+      }
+      .card.idea {
+        border-left: 4px solid #dca439;
+      }
+      .card .open {
+        padding: 0;
+        width: 100%;
+        text-align: left;
+        display: block;
+      }
+      .card strong,
+      .itemtitle {
+        overflow-wrap: anywhere;
+      }
+      .excerpt {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+      .wheel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 80px 80px 17px 17px;
+        padding: 21px 15px 12px;
+        background: linear-gradient(145deg, #ebe1f5, #ddd1ed);
+        border: 1px solid #d4c4e0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .wheel button,
+      .wheel select {
+        position: relative;
+        background: #fdf9fecc;
+      }
+      .wheel select {
+        border-radius: 20px;
+        text-align: center;
+        font-weight: 750;
+        color: #533671;
+        padding: 8px;
+      }
+      .wheel button {
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        font-size: 1.2rem;
+      }
+      .crumbs {
+        flex-wrap: wrap;
+        padding: 8px 0;
+        gap: 2px;
+        font-size: 0.82rem;
+        color: #6a547c;
+      }
+      .crumbs button {
+        color: inherit;
+        padding: 4px;
+      }
+      .folders {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .folder {
+        border: 1px solid #dad0e5;
+        background: #efe9f6;
+        min-height: 45px;
+        text-align: left;
+        border-radius: 9px;
+        padding: 7px 10px;
+        overflow-wrap: anywhere;
+        font-size: 0.88rem;
+      }
+      .folder:nth-child(3n + 2) {
+        background: #e8efe9;
+        border-color: #cbdace;
+      }
+      .folder:nth-child(3n) {
+        background: #f6ebe2;
+        border-color: #e6d2c4;
+      }
+      .folder .icon {
+        width: 15px;
+        height: 15px;
+        margin-right: 5px;
+      }
+      .dropzone.hot {
+        outline: 3px solid #8850ba;
+      }
+      .tray {
+        padding: 11px 13px;
+        border-radius: 16px;
+        background: #ece2f6;
+        border: 1px solid #d6c4e4;
+        margin: 12px 0;
+      }
+      .ball {
+        max-width: 100%;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 9px;
+        margin: 4px 3px 0 0;
+        border-radius: 16px;
+        background: #fffafd;
+        border: 1px solid #c0a5d4;
+        font-size: 0.84rem;
+        user-select: none;
+        touch-action: none;
+      }
+      .ball:before {
+        content: "";
+        width: 13px;
+        height: 13px;
+        flex: none;
+        border-radius: 50%;
+        background: radial-gradient(at 34% 25%, #eedcfa, #9d70c4);
+      }
+      .ball span {
+        max-width: 185px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ghost {
+        position: fixed;
+        z-index: 12;
+        pointer-events: none;
+        background: #643995;
+        color: white;
+        border-radius: 18px;
+        padding: 7px 14px;
+        max-width: 200px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: var(--paper);
+        border-radius: 22px;
+        width: min(94vw, 452px);
+        max-height: 86dvh;
+        padding: 0;
+        box-shadow: 0 20px 75px #33223d38;
+      }
+      dialog::backdrop {
+        background: #271a37a3;
+      }
+      dialog > header {
+        height: auto;
+        min-height: 52px;
+        padding: 5px 15px;
+        position: sticky;
+        top: 0;
+        background: var(--paper);
+        z-index: 2;
+      }
+      #panel {
+        padding: 16px;
+      }
+      label.field {
+        display: block;
+        font-weight: 650;
+        font-size: 0.88rem;
+        margin: 0 0 13px;
+      }
+      label.field > * {
+        margin-top: 4px;
+        font-weight: 400;
+      }
+      .note {
+        font-size: 0.86rem;
+        background: #f0ebf4;
+        border-radius: 10px;
+        padding: 9px 11px;
+        color: #5c5068;
+        margin: 8px 0;
+      }
+      .stack {
+        display: grid;
+        gap: 8px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.88rem;
+        margin: 7px 0;
+      }
+      .check input {
+        width: auto;
+      }
+      .quote {
+        margin: 8px 0;
+        padding: 8px 12px;
+        border-left: 3px solid #bc9ad2;
+        background: #f4eef7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .pills button {
+        font-size: 0.8rem;
+        border-radius: 15px;
+        padding: 5px 9px;
+        background: #eee7f5;
+      }
+      .toast {
+        position: absolute;
+        bottom: 72px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #33263f;
+        color: white;
+        padding: 8px 13px;
+        border-radius: 13px;
+        font-size: 0.86rem;
+        max-width: 90%;
+        width: max-content;
+        z-index: 15;
+        pointer-events: none;
+      }
+      audio {
+        max-width: 100%;
+        width: 100%;
+        height: 38px;
+      }
+      .danger {
+        color: #93455a;
+      }
+      .review {
+        margin: 8px 0;
+      }
+      .review summary {
+        font-weight: 650;
+        color: var(--purple);
+        cursor: pointer;
+      }
+      .review textarea {
+        margin: 6px 0;
+      }
+      details {
+        overflow-wrap: anywhere;
+      }
+      .off {
+        display: none !important;
+      }
+      .slidein {
+        animation: land 0.25s ease-out;
+      }
+      @keyframes land {
+        from {
+          opacity: 0.55;
+          transform: translateY(5px);
+        }
+      }
+      @media (max-height: 680px) {
+        header {
+          height: 44px;
+        }
+        .steps {
+          height: 19px;
+        }
+        .stage {
+          height: 138px;
+        }
+        .slot {
+          min-height: 48px;
+          padding: 5px 10px;
+        }
+        .capture {
+          margin-top: 8px;
+        }
+        .stagepic {
+          transform: translate(-50%, -46%) scale(0.87);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      body.still *,
+      body.still *:before,
+      body.still *:after {
+        animation: none !important;
+        transition: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="brand"><i class="brandmark"></i>身外身</div>
+        <button
+          class="iconbtn"
+          data-act="settings"
+          aria-label="设置与数据"
+        ></button>
+      </header>
+      <div class="steps" aria-hidden="true">
+        <i></i><i class="on"></i><i></i>
+      </div>
+      <main id="main"></main>
+      <nav aria-label="主导航"></nav>
+      <div class="toast off" role="status" id="toast"></div>
+    </div>
+    <dialog id="dialog">
+      <header>
+        <h2 id="dialogtitle"></h2>
+        <button class="iconbtn" data-act="close" aria-label="关闭">✕</button>
+      </header>
+      <div id="panel"></div>
+    </dialog>
+    <script>
+      "use strict";
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => Array.from(document.querySelectorAll(s));
+      const safe = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const paths = {
+        idea: "M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z",
+        capture:
+          "M3 12c0-4 3-7 7-7 2-3 7-2 8 1 4 1 5 7 1 10-3 2-5 1-7 0-4 3-9 1-9-4Zm3 0c1-3 3-3 5-3",
+        lib: "M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2Zm9 2v14",
+        settings:
+          "M3 7h7m5 0h6M3 17h3m5 0h10M15 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z",
+        mic: "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0Zm-4 6a7 7 0 0 0 14 0m-7 7v4m-4 0h8",
+        folder: "M2 6h7l2 2h11v12H2Z",
+        search: "M15 15l6 6M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+        note: "M5 3h10l4 4v14H5Zm3 8h8m-8 4h6",
+        link: "M10 14l4-4m-6 3-2 2a3 3 0 0 0 4 4l4-4m-4-6 4-4a3 3 0 0 1 5 4l-2 2",
+      };
+      const icon = (k) =>
+        '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+        paths[k] +
+        '"/></svg>';
+      const btn = (act, label, cl = "btn", id = "") =>
+        '<button type="button" class="' +
+        cl +
+        '" data-act="' +
+        act +
+        '" data-id="' +
+        safe(id) +
+        '">' +
+        label +
+        "</button>";
+      const label = (name, control) =>
+        '<label class="field">' + name + control + "</label>";
+      const empty = (symbol, head, body) =>
+        '<div class="empty">' +
+        icon(symbol) +
+        "<h3>" +
+        head +
+        "</h3><p>" +
+        body +
+        "</p></div>";
+      const uid = () =>
+        globalThis.crypto?.randomUUID?.() ||
+        Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      const stamp = () => new Date().toISOString();
+      const short = (s, n) => Array.from(s.trim()).slice(0, n).join("");
+      const when = (s) =>
+        new Date(s).toLocaleDateString("zh-CN", {
+          month: "short",
+          day: "numeric",
+        });
+      const blank = () => ({
+        raw: "",
+        summary: "",
+        source: "",
+        reply: "",
+        audio: "",
+        mode: "ease",
+        review: false,
+      });
+      const roots = ["职业学习", "专业学习", "生活学习", "理财"];
+      function initial() {
+        const folders = [],
+          groups = [
+            ["产品与商业", "面试技巧", "实习与作品集", "职场沟通与相处"],
+            [
+              "AI 学习",
+              "编程学习",
+              "单片机学习",
+              "嵌入式学习",
+              "项目与竞赛复盘",
+            ],
+            ["穿搭", "健身", "饮食", "娱乐", "作息与恢复"],
+            ["风险与防骗", "省钱", "预算与记账", "赚钱"],
+          ];
+        function add(name, parent) {
+          const id = "tpl-" + name;
+          folders.push({ id, name, parent });
+          return id;
+        }
+        roots.forEach((n, i) => {
+          const id = add(n, "");
+          groups[i].forEach((x) => add(x, id));
+        });
+        for (const [p, kids] of Object.entries({
+          饮食: ["美食制作", "饮食搭配"],
+          娱乐: ["音乐"],
+          音乐: ["唱歌", "吉他"],
+          赚钱: ["副业", "主业"],
+        }))
+          kids.forEach((n) => add(n, "tpl-" + p));
+        return {
+          format: "shenwaishen-1",
+          folders,
+          notes: [],
+          draft: blank(),
+          still: false,
+          rev: 0,
+        };
+      }
+      let db,
+        backend = "memory",
+        data = initial(),
+        page = 1,
+        folder = "tpl-专业学习",
+        query = "",
+        ideaQuery = "",
+        timer,
+        noticeTimer,
+        drag,
+        consumeClick = false,
+        recorder,
+        recordStream,
+        recordTimer,
+        busy = false,
+        writeQueue = Promise.resolve(),
+        storageIssue = "";
+      const key = "shenwaishen-mobile-v1";
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.remove("off");
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => t.classList.add("off"), 3000);
+        if ($("#dialog").open) {
+          let n = $("#dialogmsg");
+          if (!n) {
+            n = document.createElement("p");
+            n.id = "dialogmsg";
+            n.className = "note";
+            n.setAttribute("role", "status");
+            $("#panel").append(n);
+          }
+          n.textContent = msg;
+        }
+      }
+      async function openStore() {
+        try {
+          db = await new Promise((ok, no) => {
+            const r = indexedDB.open(key, 1);
+            r.onupgradeneeded = () => r.result.createObjectStore("app");
+            r.onsuccess = () => ok(r.result);
+            r.onerror = () => no(r.error);
+          });
+          const saved = await new Promise((ok, no) => {
+            const r = db.transaction("app").objectStore("app").get("state");
+            r.onsuccess = () => ok(r.result);
+            r.onerror = () => no(r.error);
+          });
+          const fallback = localStorage.getItem(key);
+          data = saved || (fallback && JSON.parse(fallback)) || data;
+          backend = "idb";
+        } catch {
+          try {
+            const s = localStorage.getItem(key);
+            if (s) data = JSON.parse(s);
+            localStorage.setItem(key, JSON.stringify(data));
+            backend = "local";
+          } catch {
+            storageIssue =
+              "当前浏览器无法持久保存。请用系统浏览器打开，或在退出前导出备份。";
+          }
+        }
+      }
+      function write(snapshot) {
+        if (backend === "memory")
+          return Promise.reject(Error("浏览器存储不可用，请导出备份"));
+        if (backend === "local") {
+          const prev = JSON.parse(localStorage.getItem(key) || "null");
+          if (prev && prev.rev !== snapshot.rev)
+            throw Error("另一页面已有更新，请先备份，再刷新");
+          snapshot.rev++;
+          localStorage.setItem(key, JSON.stringify(snapshot));
+          return Promise.resolve(snapshot.rev);
+        }
+        return new Promise((ok, no) => {
+          const tx = db.transaction("app", "readwrite"),
+            s = tx.objectStore("app"),
+            read = s.get("state");
+          let problem = "";
+          read.onsuccess = () => {
+            if (read.result && read.result.rev !== snapshot.rev) {
+              problem = "另一页面已有更新，请先备份，再刷新";
+              tx.abort();
+              return;
+            }
+            snapshot.rev++;
+            s.put(snapshot, "state");
+          };
+          tx.oncomplete = () => ok(snapshot.rev);
+          tx.onabort = () =>
+            no(Error(problem || "存储写入失败，请导出备份后重试"));
+          tx.onerror = () => {};
+        });
+      }
+      function enqueue(op) {
+        const job = writeQueue.then(op);
+        writeQueue = job.catch(() => {});
+        return job;
+      }
+      function draftSave() {
+        clearTimeout(timer);
+        timer = setTimeout(
+          () =>
+            enqueue(async () => {
+              const snap = structuredClone(data);
+              data.rev = await write(snap);
+              storageIssue = "";
+              const s = $("#draftstatus");
+              if (s) s.textContent = "草稿已保存";
+            }).catch((e) => {
+              storageIssue = e.message;
+              toast(storageIssue);
+            }),
+          250,
+        );
+      }
+      async function change(mutate, after) {
+        if (busy) return;
+        busy = true;
+        clearTimeout(timer);
+        try {
+          await enqueue(async () => {
+            const next = structuredClone(data);
+            mutate(next);
+            next.rev = await write(next);
+            data = next;
+          });
+          storageIssue = "";
+          if (after) after();
+        } catch (e) {
+          storageIssue = e.message;
+          toast(e.message);
+        } finally {
+          busy = false;
+        }
+      }
+      const dirs = () => data.folders.filter((f) => !f.deleted);
+      const active = () => data.notes.filter((n) => !n.deleted);
+      const findNote = (id) => active().find((n) => n.id === id);
+      const getDir = (id) => dirs().find((f) => f.id === id);
+      function ancestors(id, all = dirs()) {
+        const chain = [],
+          seen = new Set();
+        while (id && !seen.has(id)) {
+          seen.add(id);
+          const f = all.find((x) => x.id === id);
+          if (!f) break;
+          chain.unshift(f);
+          id = f.parent;
+        }
+        return chain;
+      }
+      const dirPath = (id) =>
+        ancestors(id)
+          .map((f) => f.name)
+          .join(" / ");
+      const opts = (list, current, none = "") =>
+        (none ? '<option value="">' + none + "</option>" : "") +
+        list
+          .map(
+            (f) =>
+              '<option value="' +
+              safe(f.id) +
+              '" ' +
+              (f.id === current ? "selected" : "") +
+              ">" +
+              safe(dirPath(f.id)) +
+              "</option>",
+          )
+          .join("");
+      function modal(title, html) {
+        $("#dialogtitle").textContent = title;
+        $("#panel").innerHTML = html;
+        if (!$("#dialog").open) $("#dialog").showModal();
+        $("#dialog").scrollTop = 0;
+      }
+      function close() {
+        if ($("#dialog").open) $("#dialog").close();
+      }
+      function navTo(n) {
+        if (recorder?.state === "recording" && page === 1 && n !== 1) {
+          toast("请先结束录音");
+          return;
+        }
+        page = n;
+        draw();
+        $("#main").scrollTop = 0;
+      }
+      const navs = ["灵感库", "协作台", "知识库"],
+        syms = ["idea", "capture", "lib"];
+      function draw() {
+        document.body.classList.toggle("still", data.still);
+        $("nav").innerHTML = navs
+          .map(
+            (n, i) =>
+              '<button data-act="nav" data-id="' +
+              i +
+              '" ' +
+              (i === page ? 'aria-current="page" class="current"' : "") +
+              "><span>" +
+              icon(syms[i]) +
+              "</span>" +
+              n +
+              "</button>",
+          )
+          .join("");
+        $$(".steps i").forEach((el, i) =>
+          el.classList.toggle("on", i === page),
+        );
+        $("#main").innerHTML =
+          page === 1 ? capture() : page === 0 ? ideas() : library();
+        if (storageIssue) {
+          const p = document.createElement("p");
+          p.className = "note";
+          p.textContent = storageIssue;
+          $("#main").prepend(p);
+        }
+      }
+      function capture() {
+        const d = data.draft;
+        return (
+          '<section class="stage" aria-label="二脑协作区"><div class="stagehead"><span>二脑</span><span class="status">' +
+          (d.review ? "已整理" : "待机中") +
+          '</span></div><div class="stagepic" aria-hidden="true"><i class="orbit"></i><i class="orbit second"></i><b class="starlet">✧</b><b class="starlet two">✦</b><i class="shadow"></i><div class="brain"><i class="eyes"></i><i class="smile"></i><i class="blush"></i></div></div><div class="stagefoot"><span>同屏协作</span><span>本机运行</span></div></section><div class="bridge"></div><div class="slots">' +
+          btn(
+            "focus",
+            '<i class="role"><i class="ear"></i></i><span><strong>二耳</strong><small>文字与录音</small></span>',
+            "slot",
+          ) +
+          btn(
+            "review",
+            '<i class="role"><i class="mouth"></i></i><span><strong>二口</strong><small>' +
+              (d.review ? "查看整理稿" : "整理与反馈") +
+              "</small></span>",
+            "slot",
+          ) +
+          '</div><section class="capture"><div class="row"><h2>记下一刻</h2><div class="switch">' +
+          ["轻松", "学习"]
+            .map(
+              (m, i) =>
+                '<button data-act="mode" data-id="' +
+                i +
+                '" aria-pressed="' +
+                (d.mode === (i ? "learn" : "ease")) +
+                '">' +
+                m +
+                "</button>",
+            )
+            .join("") +
+          '</div></div><div class="editor"><textarea id="raw" aria-label="原始表达" placeholder="刚学到什么，或想到了什么？">' +
+          safe(d.raw) +
+          '</textarea><div class="editorbar">' +
+          btn(
+            "record",
+            icon("mic") +
+              " " +
+              (recorder?.state === "recording" ? "结束录音" : "录音"),
+            "textbtn",
+          ) +
+          '<small id="draftstatus">' +
+          (d.raw || d.audio ? "本机草稿" : "自动存草稿") +
+          "</small></div></div>" +
+          (d.audio
+            ? '<audio controls src="' + safe(d.audio) + '"></audio>'
+            : "") +
+          (d.mode === "learn"
+            ? '<div class="review">' +
+              btn(
+                "review",
+                icon("note") + " " + (d.review ? "修改整理稿" : "整理这段表达"),
+                "textbtn",
+              ) +
+              "</div>"
+            : "") +
+          '<div class="actions">' +
+          btn("keepIdea", icon("idea") + "收为灵感", "btn gold") +
+          btn("keepNote", icon("lib") + "收为知识", "btn primary") +
+          "</div></section>"
+        );
+      }
+      function matches(n, q) {
+        return [n.title, n.text, n.raw, n.source]
+          .join(" ")
+          .toLocaleLowerCase()
+          .includes(q.toLocaleLowerCase().trim());
+      }
+      function card(n) {
+        return (
+          '<article class="card ' +
+          (n.kind === "idea" ? "idea" : "") +
+          '"><button class="open" data-act="note" data-id="' +
+          safe(n.id) +
+          '"><strong>' +
+          safe(n.title) +
+          '</strong><p class="excerpt">' +
+          safe(n.text) +
+          '</p></button><div class="meta"><small>' +
+          safe(
+            n.kind === "idea" ? when(n.updated) : dirPath(n.dir) || "待归档",
+          ) +
+          "</small>" +
+          (n.kind === "idea"
+            ? btn("associate", icon("link") + " 联想", "textbtn", n.id)
+            : "") +
+          "</div></article>"
+        );
+      }
+      function ideas() {
+        const list = active().filter((n) => n.kind === "idea");
+        return (
+          '<section class="idea-cover"><h1>灵感库</h1><p class="inkgold">' +
+          list.length +
+          ' 条灵感</p></section><div class="sectionhead"><h2>最近收集</h2>' +
+          btn("nav", "＋ 记一条", "textbtn", "1") +
+          "</div>" +
+          (list.length
+            ? '<input id="ideaQuery" type="search" aria-label="搜索灵感" placeholder="搜索灵感" value="' +
+              safe(ideaQuery) +
+              '"><div id="ideaList">' +
+              ideaList() +
+              "</div>"
+            : empty(
+                "idea",
+                "第一颗灵感星会落在这里",
+                "在协作台记下一句话，点「收为灵感」。",
+              ))
+        );
+      }
+      function ideaList() {
+        return (
+          active()
+            .filter((n) => n.kind === "idea" && matches(n, ideaQuery))
+            .map(card)
+            .join("") || empty("search", "没有找到灵感", "换个关键词再试。")
+        );
+      }
+      function library() {
+        const all = dirs();
+        if (!getDir(folder)) folder = all.find((f) => !f.parent)?.id || "";
+        const branch = getDir(folder),
+          chain = ancestors(folder),
+          top = chain[0];
+        const pending = active().filter((n) => n.kind === "note" && !n.dir);
+        return (
+          '<div class="screenhead row"><div><h1>人生知识库</h1><p class="fine">' +
+          active().filter((n) => n.kind === "note" && n.dir).length +
+          " 篇已归档</p></div>" +
+          btn("search", icon("search"), "iconbtn") +
+          '</div><input aria-label="全文搜索" id="query" type="search" value="' +
+          safe(query) +
+          '" placeholder="搜索标题、原文或整理稿"><div id="tree" ' +
+          (query ? "hidden" : "") +
+          '><div class="tray"><div class="row"><strong>待归档 · ' +
+          pending.length +
+          "</strong>" +
+          btn("batch", "批量整理", "textbtn") +
+          "</div>" +
+          (pending.length
+            ? pending
+                .map((n) =>
+                  btn(
+                    "archive",
+                    "<span>" + safe(n.title) + "</span>",
+                    "ball",
+                    n.id,
+                  ),
+                )
+                .join("")
+            : "<small>收为知识后，可在这里选择目录或长按拖入目录。</small>") +
+          '</div><div class="wheel"><button data-act="turn" data-id="-1" aria-label="上一个一级目录">‹</button><select id="wheel" aria-label="一级目录">' +
+          opts(
+            all.filter((f) => !f.parent),
+            top?.id,
+          ) +
+          '</select><button data-act="newRoot" aria-label="新增一级目录">＋</button><button data-act="turn" data-id="1" aria-label="下一个一级目录">›</button></div><div class="crumbs">' +
+          chain
+            .map((f) => btn("folder", safe(f.name), "dropzone", f.id))
+            .join(" / ") +
+          "</div>" +
+          (branch
+            ? '<div class="row"><h2 class="dropzone" data-id="' +
+              safe(folder) +
+              '">' +
+              safe(branch.name) +
+              "</h2>" +
+              btn("manage", "目录管理", "textbtn") +
+              '</div><div class="folders">' +
+              all
+                .filter((f) => f.parent === folder)
+                .map((f) =>
+                  btn(
+                    "folder",
+                    icon("folder") + safe(f.name),
+                    "folder dropzone",
+                    f.id,
+                  ),
+                )
+                .join("") +
+              btn("newChild", "＋ 子目录", "folder") +
+              "</div>"
+            : "") +
+          '</div><div id="results">' +
+          results() +
+          "</div>"
+        );
+      }
+      function results() {
+        const list = active().filter(
+          (n) =>
+            n.kind === "note" &&
+            (query
+              ? matches(n, query)
+              : n.dir && (n.dir === folder || n.links.includes(folder))),
+        );
+        return (
+          '<div class="sectionhead"><h2>' +
+          (query ? "搜索结果" : "目录笔记") +
+          "</h2><small>" +
+          list.length +
+          " 篇</small></div>" +
+          (list.map(card).join("") ||
+            empty(
+              query ? "search" : "lib",
+              query ? "没有找到笔记" : "这里还没有笔记",
+              query
+                ? "试试原文里出现过的词。"
+                : "从待归档托盘选择一条知识，放入这个目录。",
+            ))
+        );
+      }
+      function summary(d) {
+        const text = d.raw.trim().replace(/\s+/g, " ");
+        return (
+          (text.match(/^.{1,130}?[。！？.!?](?:\s|$)?/u) || [])[0] ||
+          short(text, 130)
+        );
+      }
+      function review() {
+        const d = data.draft;
+        if (!d.raw.trim() && !d.audio) {
+          toast("先留下一段文字或录音");
+          $("#raw")?.focus();
+          return;
+        }
+        if (!d.review) {
+          d.review = true;
+          d.summary = summary(d);
+          draftSave();
+        }
+        modal(
+          "二口 · 整理稿",
+          '<p class="note">根据原文提取首句。可改写为自己的表述。</p>' +
+            label(
+              "整理稿",
+              '<textarea id="summary">' + safe(d.summary) + "</textarea>",
+            ) +
+            label(
+              "应用时，第一步准备做什么？",
+              '<textarea id="reply" placeholder="选填">' +
+                safe(d.reply) +
+                "</textarea>",
+            ) +
+            label(
+              "来源",
+              '<input id="source" placeholder="书名、文章或链接（选填）" value="' +
+                safe(d.source) +
+                '">',
+            ) +
+            '<details><summary>回看原始表达</summary><p class="quote">' +
+            safe(d.raw || "语音记录") +
+            '</p></details><div class="sectionhead actions">' +
+            btn("keepIdea", "收为灵感", "btn gold") +
+            btn("keepNote", "收为知识", "btn primary") +
+            "</div>",
+        );
+      }
+      async function saveCapture(kind) {
+        if (recorder?.state === "recording") {
+          toast("请先结束录音");
+          return;
+        }
+        const d = data.draft;
+        if (!d.raw.trim() && !d.audio) {
+          toast("先写下一句话或录音");
+          return;
+        }
+        if (d.mode === "learn" && !d.review) {
+          review();
+          return;
+        }
+        const text =
+          [
+            d.review ? d.summary.trim() || d.raw.trim() : d.raw.trim(),
+            d.reply.trim(),
+          ]
+            .filter(Boolean)
+            .join("\n\n") || "语音记录";
+        const n = {
+          id: uid(),
+          kind,
+          title: short(text.split(/\n|[。！？]/u).find(Boolean) || text, 28),
+          text,
+          raw: d.raw,
+          summary: d.summary,
+          source: d.source,
+          audio: d.audio,
+          dir: "",
+          links: [],
+          refs: [],
+          updated: stamp(),
+          created: stamp(),
+        };
+        await change(
+          (s) => {
+            s.notes.unshift(n);
+            s.draft = { ...blank(), mode: d.mode };
+          },
+          () => {
+            close();
+            query = "";
+            ideaQuery = "";
+            navTo(kind === "idea" ? 0 : 2);
+            toast(kind === "idea" ? "已收入灵感库" : "已放入待归档托盘");
+          },
+        );
+      }
+      function detail(id) {
+        const n = findNote(id);
+        if (!n) return;
+        const ds = dirs();
+        modal(
+          n.kind === "idea" ? "灵感详情" : "知识详情",
+          label(
+            "标题",
+            '<input id="titleEdit" value="' + safe(n.title) + '">',
+          ) +
+            label(
+              "确认稿",
+              '<textarea id="bodyEdit">' + safe(n.text) + "</textarea>",
+            ) +
+            label(
+              "来源",
+              '<input id="sourceEdit" value="' +
+                safe(n.source) +
+                '" placeholder="选填">',
+            ) +
+            (n.audio
+              ? '<audio controls src="' + safe(n.audio) + '"></audio>'
+              : "") +
+            '<details><summary>原始记录与初次整理稿</summary><p class="quote">' +
+            safe(n.raw || "语音记录") +
+            '</p><small>初次整理稿</small><p class="wrap">' +
+            safe(n.summary || "未生成") +
+            "</p></details>" +
+            (n.kind === "note"
+              ? '<div class="sectionhead"><h3>目录归属</h3></div>' +
+                label(
+                  "主要归属",
+                  '<select id="editDir">' +
+                    opts(ds, n.dir, "待归档") +
+                    "</select>",
+                ) +
+                "<details><summary>关联入口 · " +
+                n.links.length +
+                "</summary>" +
+                ds
+                  .map(
+                    (f) =>
+                      '<label class="check"><input type="checkbox" name="linked" value="' +
+                      safe(f.id) +
+                      '" ' +
+                      (n.links.includes(f.id) ? "checked" : "") +
+                      ">" +
+                      safe(dirPath(f.id)) +
+                      "</label>",
+                  )
+                  .join("") +
+                "</details>"
+              : "") +
+            (n.refs?.length
+              ? "<h3>已采纳的出处</h3>" +
+                n.refs
+                  .map((r) => {
+                    const src = findNote(r.id);
+                    return (
+                      '<div class="note">' +
+                      (src
+                        ? btn("note", safe(src.title), "textbtn", r.id)
+                        : "来源在恢复区") +
+                      '<p class="wrap">' +
+                      safe(r.quote) +
+                      "</p><p>" +
+                      safe(r.step) +
+                      "</p></div>"
+                    );
+                  })
+                  .join("")
+              : "") +
+            '<div class="sectionhead actions">' +
+            btn("trashNote", "移入恢复区", "btn danger", id) +
+            btn("saveEdit", "保存修改", "btn primary", id) +
+            "</div>",
+        );
+      }
+      function archive(id) {
+        const n = findNote(id);
+        if (!n) return;
+        modal(
+          "归档知识",
+          '<p class="quote">' +
+            safe(n.title) +
+            "</p>" +
+            label(
+              "主要归属",
+              '<select id="targetDir">' +
+                opts(dirs(), n.dir || folder) +
+                "</select>",
+            ) +
+            '<div class="actions">' +
+            btn("note", "查看全文", "btn", id) +
+            btn("doArchive", "确认归档", "btn primary", id) +
+            "</div>",
+        );
+      }
+      async function fileNotes(ids, dir) {
+        if (!getDir(dir)) {
+          toast("请先新建或选择目录");
+          return;
+        }
+        if (!ids.length) {
+          toast("请先选择知识");
+          return;
+        }
+        await change(
+          (s) =>
+            s.notes.forEach((n) => {
+              if (ids.includes(n.id) && n.kind === "note" && !n.deleted) {
+                n.dir = dir;
+                n.links = n.links.filter((x) => x !== dir);
+                n.updated = stamp();
+              }
+            }),
+          () => {
+            folder = dir;
+            query = "";
+            close();
+            navTo(2);
+            toast("已归档 " + ids.length + " 篇");
+          },
+        );
+      }
+      function batch() {
+        const items = active().filter((n) => n.kind === "note" && !n.dir);
+        modal(
+          "批量整理",
+          items.length
+            ? items
+                .map(
+                  (n) =>
+                    '<label class="check"><input type="checkbox" name="batch" value="' +
+                    safe(n.id) +
+                    '">' +
+                    safe(n.title) +
+                    "</label>",
+                )
+                .join("") +
+                label(
+                  "所选笔记的归属",
+                  '<select id="targetDir">' +
+                    opts(dirs(), folder) +
+                    "</select>",
+                ) +
+                btn("doBatch", "归档所选", "btn primary")
+            : empty("lib", "托盘已清空", "新收下的知识会出现在这里。"),
+        );
+      }
+      const methods = [
+        {
+          terms: ["对照", "盲测", "比较", "评测", "评估", "实验", "验证"],
+          method: /对照|盲测|控制变量|同一.*比较/,
+          step: "选两个方案，在同一个例子上按出处中的方法比较一次。",
+          limit: "需要可比较的对象和一致的评价标准。",
+        },
+        {
+          terms: ["检索", "搜索", "找回", "目录", "归档", "知识库"],
+          method: /关键词|索引|交叉链接|标签|目录树/,
+          step: "挑一个难找的条目，用出处中的组织方法再找一次，记下检索路径。",
+          limit: "先确认两边的条目结构和检索目标相近。",
+        },
+        {
+          terms: ["复盘", "学习", "记忆", "复习", "复述"],
+          method: /间隔|复述|回忆|错题|自测/,
+          step: "从灵感中选一个概念，按照出处中的方法做一次回顾，记下漏掉的要点。",
+          limit: "需要可回查的材料来核对结果。",
+        },
+        {
+          terms: ["访谈", "需求", "用户", "产品"],
+          method: /访谈|开放式提问|原型测试/,
+          step: "围绕灵感中的一个假设，照着出处中的做法收集一条实际反馈。",
+          limit: "单个反馈只能用于调整下一次验证。",
+        },
+      ];
+      function candidates(n) {
+        const context = n.title + " " + n.text,
+          found = [];
+        for (const m of methods) {
+          if (!m.terms.some((t) => context.includes(t))) continue;
+          for (const k of active().filter((x) => x.kind === "note" && x.dir)) {
+            const quote = k.text
+              .split(/(?<=[。！？.!?])|\n/u)
+              .map((s) => s.trim())
+              .find((s) => s.length >= 6 && m.method.test(s));
+            if (quote && !found.some((x) => x.id === k.id))
+              found.push({
+                id: k.id,
+                quote: short(quote, 220),
+                step: m.step,
+                limit: m.limit,
+              });
+          }
+        }
+        return found.slice(0, 3);
+      }
+      function associate(id) {
+        const n = findNote(id);
+        if (!n) return;
+        const hits = candidates(n);
+        modal(
+          "二脑 · 有出处的联想",
+          '<p class="fine">基于本机已归档知识的方法匹配</p><p class="quote">' +
+            safe(n.title) +
+            "</p>" +
+            (hits.length
+              ? hits
+                  .map(
+                    (h) =>
+                      '<article class="card"><h3>' +
+                      safe(findNote(h.id).title) +
+                      '</h3><p class="quote">' +
+                      safe(h.quote) +
+                      "</p><p>" +
+                      safe(h.step) +
+                      '</p><p class="note">' +
+                      safe(h.limit) +
+                      '</p><div class="actions">' +
+                      btn("note", "查看出处", "btn", h.id) +
+                      '<button class="btn primary" data-act="adopt" data-id="' +
+                      safe(id) +
+                      '" data-src="' +
+                      safe(h.id) +
+                      '">' +
+                      (n.refs.some((x) => x.id === h.id)
+                        ? "已采纳"
+                        : "采纳联想") +
+                      "</button></div></article>",
+                  )
+                  .join("")
+              : empty(
+                  "link",
+                  "暂时没有找到可用联想",
+                  "先归档一条写明具体做法的旧知识，再回来试试。",
+                )),
+        );
+      }
+      function folderDialog(act) {
+        const f = getDir(folder),
+          manage = act === "manage";
+        const parent = act === "newRoot" ? "" : folder;
+        modal(
+          manage ? "管理目录" : parent ? "新建子目录" : "新增一级目录",
+          label(
+            "目录名称",
+            '<input id="fname" maxlength="80" value="' +
+              safe(manage ? f.name : "") +
+              '" placeholder="为目录命名">',
+          ) +
+            (manage
+              ? label(
+                  "上级目录",
+                  '<select id="fparent">' +
+                    opts(
+                      dirs().filter(
+                        (x) => !ancestors(x.id).some((a) => a.id === folder),
+                      ),
+                      f.parent,
+                      "一级目录",
+                    ) +
+                    "</select>",
+                )
+              : "") +
+            '<div class="actions">' +
+            (manage ? btn("trashFolder", "移入恢复区", "btn danger") : "") +
+            btn(
+              manage ? "editFolder" : "createFolder",
+              "保存目录",
+              "btn primary",
+              parent,
+            ) +
+            "</div>",
+        );
+      }
+      function recovery() {
+        const items = [
+          ...data.folders
+            .filter((f) => f.deleted && f.deleted === f.id)
+            .map((f) => [f.id, "目录 · " + f.name]),
+          ...data.notes
+            .filter((n) => n.deleted === n.id)
+            .map((n) => [n.id, n.title]),
+        ];
+        modal(
+          "恢复区",
+          items.length
+            ? items
+                .map(
+                  ([id, n]) =>
+                    '<div class="card row"><span>' +
+                    safe(n) +
+                    "</span>" +
+                    btn("restore", "恢复", "textbtn", id) +
+                    "</div>",
+                )
+                .join("")
+            : empty("note", "恢复区为空", "移入这里的笔记与目录可以找回。"),
+        );
+      }
+      function settings() {
+        modal(
+          "设置与数据",
+          '<div class="stack"><p>笔记和录音保存在当前浏览器。换手机或清除浏览器数据前，请先导出备份。</p>' +
+            btn("backup", "导出完整备份（JSON）") +
+            btn("import", "从备份恢复") +
+            '<input type="file" id="importFile" accept=".json,application/json" hidden>' +
+            btn("markdown", "导出已归档知识（Markdown ZIP）") +
+            btn("recovery", "打开恢复区") +
+            btn(
+              "motion",
+              "界面动效 · " + (data.still ? "已关闭" : "跟随系统"),
+            ) +
+            '<p class="note">身外身 · 手机网页第一版<br>二口提取原句，二脑用本地规则找出处。网页录音保留原声，文字听写可使用手机键盘的麦克风。电脑端可将导出的 Markdown 文件夹作为 Obsidian 库打开。</p></div>',
+        );
+      }
+      function download(name, blob) {
+        const u = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = u;
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 60000);
+      }
+      function utf(s) {
+        return new TextEncoder().encode(s);
+      }
+      // ZIP store mode keeps the Markdown export readable without an external library.
+      function zip(files) {
+        const local = [],
+          central = [];
+        let offset = 0,
+          size = 0;
+        function header(len) {
+          const a = new Uint8Array(len),
+            v = new DataView(a.buffer);
+          return {
+            a,
+            u16: (p, n) => v.setUint16(p, n, true),
+            u32: (p, n) => v.setUint32(p, n, true),
+          };
+        }
+        for (const [path, text] of files) {
+          const name = utf(path),
+            body = utf(text);
+          let crc = -1;
+          for (const b of body) {
+            crc ^= b;
+            for (let i = 0; i < 8; i++)
+              crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+          }
+          crc = ~crc >>> 0;
+          const l = header(30);
+          l.u32(0, 0x04034b50);
+          l.u16(4, 20);
+          l.u16(6, 0x800);
+          l.u16(12, 33);
+          l.u32(14, crc);
+          l.u32(18, body.length);
+          l.u32(22, body.length);
+          l.u16(26, name.length);
+          local.push(l.a, name, body);
+          const c = header(46);
+          c.u32(0, 0x02014b50);
+          c.u16(4, 20);
+          c.u16(6, 20);
+          c.u16(8, 0x800);
+          c.u16(14, 33);
+          c.u32(16, crc);
+          c.u32(20, body.length);
+          c.u32(24, body.length);
+          c.u16(28, name.length);
+          c.u32(42, offset);
+          central.push(c.a, name);
+          offset += 30 + name.length + body.length;
+          size += 46 + name.length;
+        }
+        const end = header(22);
+        end.u32(0, 0x06054b50);
+        end.u16(8, files.length);
+        end.u16(10, files.length);
+        end.u32(12, size);
+        end.u32(16, offset);
+        return new Blob([...local, ...central, end.a], {
+          type: "application/zip",
+        });
+      }
+      function exportMarkdown() {
+        const component = (s) =>
+          short(
+            s
+              .replace(/[\\/:*?"<>|\[\]#^\x00-\x1f]/g, "-")
+              .replace(/^[ .]+|[ .]+$/g, ""),
+            52,
+          ) || "未命名";
+        const folderPaths = new Map(),
+          used = new Set();
+        for (const f of dirs().sort(
+          (a, b) => ancestors(a.id).length - ancestors(b.id).length,
+        )) {
+          const base =
+            (f.parent ? folderPaths.get(f.parent) + "/" : "") +
+            component(f.name);
+          let path = base,
+            i = 1;
+          while (used.has(path.toLowerCase())) path = base + "-" + ++i;
+          used.add(path.toLowerCase());
+          folderPaths.set(f.id, path);
+        }
+        const items = active().filter((n) => n.kind === "note" && n.dir),
+          files = [],
+          indexes = new Map();
+        for (const [id, p] of folderPaths)
+          indexes.set(id, ["# " + p.split("/").pop(), ""]);
+        for (const n of items) {
+          const name = component(n.title) + "-" + n.id,
+            full = folderPaths.get(n.dir) + "/" + name;
+          files.push([
+            full + ".md",
+            "---\nid: " +
+              JSON.stringify(n.id) +
+              "\ntype: knowledge\nupdated: " +
+              JSON.stringify(n.updated) +
+              "\n---\n\n# " +
+              n.title +
+              "\n\n" +
+              n.text +
+              "\n\n## 原始表达\n\n" +
+              n.raw +
+              (n.source ? "\n\n## 来源\n\n" + n.source : "") +
+              "\n",
+          ]);
+          for (const id of [n.dir, ...n.links])
+            indexes
+              .get(id)
+              ?.push(
+                "- [[" + full + "|" + n.title.replace(/[\[\]|\n]/g, " ") + "]]",
+              );
+        }
+        for (const [id, lines] of indexes)
+          files.push([
+            folderPaths.get(id) + "/目录.md",
+            lines.join("\n") + "\n",
+          ]);
+        if (!files.length) {
+          toast("请先建立目录");
+          return;
+        }
+        download("身外身-人生知识库.zip", zip(files));
+        toast("已生成 Markdown 压缩包");
+      }
+      let imported = null,
+        recordPending = false;
+      function validBackup(s) {
+        const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x),
+          str = (x) => typeof x === "string";
+        const id = (x) => str(x) && /^[\p{L}\p{N} _-]{1,160}$/u.test(x);
+        const audio = (x) =>
+          x === "" ||
+          (str(x) &&
+            /^data:audio\/[a-z0-9.+-]+(?:;codecs=[a-z0-9.,+-]+)?;base64,[A-Za-z0-9+/=\r\n]+$/i.test(
+              x,
+            ));
+        if (
+          !obj(s) ||
+          s.format !== "shenwaishen-1" ||
+          !Array.isArray(s.folders) ||
+          !Array.isArray(s.notes) ||
+          !obj(s.draft) ||
+          typeof s.still !== "boolean"
+        )
+          return false;
+        if (
+          !["ease", "learn"].includes(s.draft.mode) ||
+          typeof s.draft.review !== "boolean" ||
+          !["raw", "source", "reply", "summary"].every((k) =>
+            str(s.draft[k]),
+          ) ||
+          !audio(s.draft.audio)
+        )
+          return false;
+        const all = [...s.folders, ...s.notes];
+        if (
+          all.some(
+            (x) => !obj(x) || !id(x.id) || (x.deleted && !id(x.deleted)),
+          ) ||
+          new Set(all.map((x) => x.id)).size !== all.length
+        )
+          return false;
+        const map = new Map(s.folders.map((f) => [f.id, f]));
+        for (const f of s.folders) {
+          if (!str(f.name) || !f.name.trim() || !str(f.parent)) return false;
+          const seen = new Set([f.id]);
+          let p = f.parent;
+          while (p) {
+            if (!map.has(p) || seen.has(p)) return false;
+            seen.add(p);
+            p = map.get(p).parent;
+          }
+        }
+        return s.notes.every(
+          (n) =>
+            ["idea", "note"].includes(n.kind) &&
+            [
+              "title",
+              "text",
+              "raw",
+              "summary",
+              "source",
+              "dir",
+              "created",
+              "updated",
+            ].every((k) => str(n[k])) &&
+            (!n.dir || map.has(n.dir)) &&
+            Array.isArray(n.links) &&
+            n.links.every((x) => map.has(x)) &&
+            Array.isArray(n.refs) &&
+            n.refs.every(
+              (r) => obj(r) && id(r.id) && str(r.quote) && str(r.step),
+            ) &&
+            audio(n.audio),
+        );
+      }
+      async function readImport(file) {
+        if (!file) return;
+        try {
+          const s = JSON.parse(await file.text());
+          if (!validBackup(s)) throw Error();
+          imported = s;
+          modal(
+            "恢复完整备份",
+            "<p>备份内有 " +
+              s.notes.length +
+              " 条记录、" +
+              s.folders.length +
+              ' 个目录。恢复后，当前浏览器会使用备份中的数据和草稿。</p><div class="note">如果要保留本机现状，请先下载当前备份。</div><div class="stack">' +
+              btn("backup", "下载当前备份") +
+              btn("applyImport", "使用此备份", "btn primary") +
+              "</div>",
+          );
+        } catch {
+          toast("文件无效，当前数据已保留");
+        }
+      }
+      async function record() {
+        if (recordPending) return;
+        if (recorder?.state === "recording") {
+          recorder.stop();
+          return;
+        }
+        if (data.draft.audio) {
+          toast("当前草稿已有录音，请先收下这条记录");
+          return;
+        }
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+          toast("这个浏览器无法录音，可用键盘听写或输入文字");
+          return;
+        }
+        recordPending = true;
+        try {
+          recordStream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+          });
+          if (page !== 1) {
+            recordStream.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          const r = new MediaRecorder(recordStream),
+            chunks = [];
+          recorder = r;
+          r.ondataavailable = (e) => {
+            if (e.data.size) chunks.push(e.data);
+          };
+          r.onstop = () => {
+            clearTimeout(recordTimer);
+            recordStream.getTracks().forEach((t) => t.stop());
+            if (!chunks.length) {
+              recorder = null;
+              toast("没有录到声音，请重试");
+              return;
+            }
+            recordPending = true;
+            const reader = new FileReader();
+            reader.onload = () => {
+              data.draft.audio = reader.result;
+              recorder = null;
+              recordPending = false;
+              draftSave();
+              draw();
+              toast("原声已加入草稿");
+            };
+            reader.onerror = () => {
+              recordPending = false;
+              recorder = null;
+              toast("录音读取失败，请重试");
+            };
+            reader.readAsDataURL(
+              new Blob(chunks, { type: r.mimeType || "audio/webm" }),
+            );
+          };
+          r.start(500);
+          recordTimer = setTimeout(() => {
+            if (r.state === "recording") r.stop();
+          }, 120000);
+          draw();
+          toast("录音中，点「结束录音」保存，最长两分钟");
+        } catch {
+          recordStream?.getTracks().forEach((t) => t.stop());
+          toast("麦克风不可用，请检查浏览器授权，或用键盘听写");
+        } finally {
+          recordPending = false;
+        }
+      }
+      function turn(delta) {
+        const top = ancestors(folder)[0],
+          all = dirs().filter((f) => !f.parent);
+        if (!all.length) return;
+        folder =
+          all[
+            (all.findIndex((f) => f.id === top?.id) + delta + all.length) %
+              all.length
+          ].id;
+        draw();
+      }
+      async function action(act, id, el) {
+        if (busy) return;
+        if (
+          ["keepIdea", "keepNote", "review", "settings", "nav"].includes(act) &&
+          (recordPending || recorder)
+        ) {
+          toast("请先结束录音并等待原声加入草稿");
+          return;
+        }
+        switch (act) {
+          case "nav":
+            navTo(Number(id));
+            break;
+          case "focus":
+            $("#raw")?.focus();
+            break;
+          case "mode":
+            data.draft.mode = id === "1" ? "learn" : "ease";
+            draftSave();
+            draw();
+            break;
+          case "review":
+            review();
+            break;
+          case "close":
+            close();
+            draw();
+            break;
+          case "keepNote":
+          case "keepIdea":
+            await saveCapture(act === "keepNote" ? "note" : "idea");
+            break;
+          case "note":
+            detail(id);
+            break;
+          case "saveEdit": {
+            const title = $("#titleEdit").value.trim(),
+              text = $("#bodyEdit").value.trim(),
+              source = $("#sourceEdit").value.trim(),
+              dir = $("#editDir")?.value || "",
+              links = $$("input[name=linked]:checked")
+                .map((x) => x.value)
+                .filter((x) => x !== dir);
+            if (!title || !text) {
+              toast("请填写标题和确认稿");
+              return;
+            }
+            await change(
+              (s) =>
+                Object.assign(
+                  s.notes.find((n) => n.id === id),
+                  { title, text, source, dir, links, updated: stamp() },
+                ),
+              () => {
+                close();
+                draw();
+                toast("修改已保存");
+              },
+            );
+            break;
+          }
+          case "search":
+            $("#query").focus();
+            break;
+          case "archive":
+            archive(id);
+            break;
+          case "doArchive":
+            await fileNotes([id], $("#targetDir").value);
+            break;
+          case "batch":
+            batch();
+            break;
+          case "doBatch":
+            await fileNotes(
+              $$("input[name=batch]:checked").map((x) => x.value),
+              $("#targetDir").value,
+            );
+            break;
+          case "folder":
+            folder = id;
+            draw();
+            break;
+          case "turn":
+            turn(Number(id));
+            break;
+          case "newRoot":
+          case "newChild":
+          case "manage":
+            folderDialog(act);
+            break;
+          case "editFolder":
+          case "createFolder": {
+            const name = $("#fname").value.trim(),
+              edit = act === "editFolder",
+              parent = edit ? $("#fparent").value : id,
+              fid = edit ? folder : uid();
+            if (!name) {
+              toast("请填写目录名");
+              return;
+            }
+            if (
+              dirs().some(
+                (f) => f.id !== fid && f.parent === parent && f.name === name,
+              )
+            ) {
+              toast("同一层已有这个目录");
+              return;
+            }
+            await change(
+              (s) => {
+                if (edit)
+                  Object.assign(
+                    s.folders.find((f) => f.id === fid),
+                    { name, parent },
+                  );
+                else s.folders.push({ id: fid, name, parent });
+              },
+              () => {
+                folder = fid;
+                close();
+                draw();
+                toast("目录已保存");
+              },
+            );
+            break;
+          }
+          case "trashFolder": {
+            const ids = dirs()
+                .filter((f) => ancestors(f.id).some((p) => p.id === folder))
+                .map((f) => f.id),
+              count = active().filter((n) => ids.includes(n.dir)).length;
+            modal(
+              "移入恢复区",
+              "<p>将移入 " +
+                ids.length +
+                " 个目录及 " +
+                count +
+                ' 篇主要归属在其中的笔记，可以整支恢复。</p><div class="sectionhead actions">' +
+                btn("close", "取消") +
+                btn("confirmFolder", "移入恢复区", "btn danger", folder) +
+                "</div>",
+            );
+            break;
+          }
+          case "confirmFolder": {
+            const ids = dirs()
+              .filter((f) => ancestors(f.id).some((p) => p.id === id))
+              .map((f) => f.id);
+            await change(
+              (s) => {
+                for (const f of s.folders)
+                  if (ids.includes(f.id)) f.deleted = id;
+                for (const n of s.notes)
+                  if (!n.deleted && ids.includes(n.dir)) n.deleted = id;
+              },
+              () => {
+                close();
+                draw();
+                toast("目录已移入恢复区");
+              },
+            );
+            break;
+          }
+          case "trashNote":
+            await change(
+              (s) => {
+                s.notes.find((n) => n.id === id).deleted = id;
+              },
+              () => {
+                close();
+                draw();
+                toast("笔记已移入恢复区");
+              },
+            );
+            break;
+          case "recovery":
+            recovery();
+            break;
+          case "restore":
+            await change(
+              (s) => {
+                for (const f of s.folders)
+                  if (f.deleted === id) {
+                    delete f.deleted;
+                    if (
+                      f.parent &&
+                      s.folders.find((p) => p.id === f.parent)?.deleted !==
+                        id &&
+                      s.folders.find((p) => p.id === f.parent)?.deleted
+                    )
+                      f.parent = "";
+                  }
+                for (const n of s.notes)
+                  if (n.deleted === id) {
+                    delete n.deleted;
+                    if (n.dir && s.folders.find((f) => f.id === n.dir)?.deleted)
+                      n.dir = "";
+                  }
+              },
+              () => {
+                draw();
+                recovery();
+                toast("已恢复");
+              },
+            );
+            break;
+          case "associate":
+            associate(id);
+            break;
+          case "adopt": {
+            const hit = candidates(findNote(id)).find(
+              (h) => h.id === el.dataset.src,
+            );
+            if (!hit) return;
+            await change(
+              (s) => {
+                const n = s.notes.find((n) => n.id === id);
+                if (!n.refs.some((r) => r.id === hit.id)) n.refs.push(hit);
+              },
+              () => {
+                associate(id);
+                toast("出处与用法已存入灵感");
+              },
+            );
+            break;
+          }
+          case "record":
+            await record();
+            break;
+          case "settings":
+            settings();
+            break;
+          case "motion":
+            await change(
+              (s) => {
+                s.still = !s.still;
+              },
+              () => {
+                draw();
+                settings();
+              },
+            );
+            break;
+          case "backup":
+            download(
+              "身外身-备份-" + stamp().slice(0, 10) + ".json",
+              new Blob([JSON.stringify(data)], { type: "application/json" }),
+            );
+            break;
+          case "import":
+            $("#importFile").click();
+            break;
+          case "applyImport":
+            if (imported)
+              await change(
+                (s) => Object.assign(s, { ...imported, rev: s.rev }),
+                () => {
+                  imported = null;
+                  close();
+                  navTo(1);
+                  toast("备份已恢复");
+                },
+              );
+            break;
+          case "markdown":
+            exportMarkdown();
+            break;
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest("button[data-act]");
+        if (!el) return;
+        if (consumeClick && el.classList.contains("ball")) {
+          consumeClick = false;
+          return;
+        }
+        action(el.dataset.act, el.dataset.id || "", el).catch((e) =>
+          toast("操作未完成：" + e.message),
+        );
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "wheel") {
+          folder = e.target.value;
+          draw();
+        }
+        if (e.target.id === "importFile") readImport(e.target.files[0]);
+      });
+      document.addEventListener("input", (e) => {
+        const { id, value } = e.target;
+        if (["raw", "summary", "source", "reply"].includes(id)) {
+          data.draft[id] = value;
+          if (id === "raw") {
+            data.draft.review = false;
+            data.draft.summary = "";
+            const status = $("#draftstatus");
+            if (status) status.textContent = "正在保存";
+          }
+          draftSave();
+        }
+        if (id === "query") {
+          query = value;
+          $("#tree").hidden = !!query;
+          $("#results").innerHTML = results();
+        }
+        if (id === "ideaQuery") {
+          ideaQuery = value;
+          $("#ideaList").innerHTML = ideaList();
+        }
+      });
+      $("#dialog").addEventListener("close", () => {
+        imported = null;
+        draw();
+      });
+      function cancelDrag() {
+        if (!drag) return;
+        clearTimeout(drag.timer);
+        drag.ghost?.remove();
+        $$(".hot").forEach((x) => x.classList.remove("hot"));
+        drag = null;
+      }
+      document.addEventListener("pointerdown", (e) => {
+        const ball = e.target.closest(".ball");
+        if (!ball) return;
+        consumeClick = false;
+        drag = {
+          id: ball.dataset.id,
+          x: e.clientX,
+          y: e.clientY,
+          p: e.pointerId,
+        };
+        ball.setPointerCapture(e.pointerId);
+        drag.timer = setTimeout(() => {
+          if (!drag) return;
+          const g = document.createElement("div");
+          g.className = "ghost";
+          g.textContent = ball.textContent;
+          document.body.append(g);
+          drag.ghost = g;
+          g.style.left = drag.x + "px";
+          g.style.top = drag.y + "px";
+          navigator.vibrate?.(20);
+        }, 330);
+      });
+      document.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.p) return;
+        if (!drag.ghost) {
+          if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12)
+            cancelDrag();
+          return;
+        }
+        drag.ghost.style.left = e.clientX + 5 + "px";
+        drag.ghost.style.top = e.clientY - 20 + "px";
+        $$(".hot").forEach((x) => x.classList.remove("hot"));
+        const rect = $("#main").getBoundingClientRect();
+        if (e.clientY > rect.bottom - 45) $("#main").scrollTop += 9;
+        if (e.clientY < rect.top + 45) $("#main").scrollTop -= 9;
+        document
+          .elementFromPoint(e.clientX, e.clientY)
+          ?.closest(".dropzone")
+          ?.classList.add("hot");
+      });
+      document.addEventListener("pointerup", (e) => {
+        if (!drag) return;
+        const target = document
+            .elementFromPoint(e.clientX, e.clientY)
+            ?.closest(".dropzone"),
+          id = drag.id,
+          held = !!drag.ghost;
+        cancelDrag();
+        if (held) {
+          consumeClick = true;
+          if (target) fileNotes([id], target.dataset.id);
+          else toast("已放回待归档托盘");
+        }
+      });
+      document.addEventListener("pointercancel", cancelDrag);
+      window.addEventListener("blur", cancelDrag);
+      let swipe = null;
+      $("#main").addEventListener(
+        "touchstart",
+        (e) => {
+          if (
+            e.touches.length !== 1 ||
+            e.target.closest("button,input,select,textarea,audio,.ball,dialog")
+          ) {
+            swipe = null;
+            return;
+          }
+          const t = e.touches[0];
+          swipe = {
+            x: t.clientX,
+            y: t.clientY,
+            wheel: !!e.target.closest(".wheel"),
+          };
+        },
+        { passive: true },
+      );
+      $("#main").addEventListener(
+        "touchend",
+        (e) => {
+          if (!swipe) return;
+          const t = e.changedTouches[0],
+            x = t.clientX - swipe.x,
+            y = t.clientY - swipe.y;
+          if (Math.abs(x) > 55 && Math.abs(x) > 2 * Math.abs(y)) {
+            if (swipe.wheel) turn(x < 0 ? 1 : -1);
+            else navTo(Math.min(2, Math.max(0, page + (x < 0 ? 1 : -1))));
+          }
+          swipe = null;
+        },
+        { passive: true },
+      );
+      $("[data-act=settings]").innerHTML = icon("settings");
+      openStore().then(draw);
+    </script>
+  </body>
+</html>
