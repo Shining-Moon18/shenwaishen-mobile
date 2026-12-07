@@ -378,36 +378,6 @@
         justify-content: space-between;
         margin-top: 8px;
       }
-      .wheel {
-        position: relative;
-        overflow: hidden;
-        border-radius: 80px 80px 17px 17px;
-        padding: 21px 15px 12px;
-        background: linear-gradient(145deg, #ebe1f5, #ddd1ed);
-        border: 1px solid #d4c4e0;
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      .wheel button,
-      .wheel select {
-        position: relative;
-        background: #fdf9fecc;
-      }
-      .wheel select {
-        border-radius: 20px;
-        text-align: center;
-        font-weight: 750;
-        color: #533671;
-        padding: 8px;
-      }
-      .wheel button {
-        border-radius: 50%;
-        width: 36px;
-        height: 36px;
-        flex: none;
-        font-size: 1.2rem;
-      }
       .crumbs {
         flex-wrap: wrap;
         padding: 8px 0;
@@ -1062,6 +1032,13 @@
         gap: 4px;
         flex-wrap: wrap;
       }
+      .revision-preview, .evidence {
+        background: #fbf5fc; border: 1px solid #e7d7e9; border-radius: 14px;
+        padding: 12px; margin: 10px 0; line-height: 1.6; overflow-wrap: anywhere;
+      }
+      .revision-preview { max-height: 8rem; overflow: auto; white-space: pre-wrap; }
+      .version-parent { font-size: .85rem; color: #715d77; }
+      .lab.ready .socket.out .scriptbox { max-height: 8rem; }
       .inner .toolrow > * {
         flex: auto;
       }
@@ -1247,46 +1224,6 @@
         position: absolute;
         right: 1px;
       }
-      .wheel {
-        width: 94%;
-        min-height: clamp(103px, 18dvh, 160px);
-        margin: 10px auto 14px;
-        justify-content: center;
-        align-items: flex-start;
-        border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
-        background: radial-gradient(ellipse at bottom, #dbc2fc, #eee0fa);
-        padding: 11px 6px 0;
-        isolation: isolate;
-      }
-      .wheel:after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        left: 25%;
-        bottom: -19%;
-        width: 50%;
-        height: 70%;
-        background: var(--brain-image) center bottom / contain no-repeat;
-      }
-      .wheel select {
-        width: auto;
-        max-width: 58%;
-        padding: 3px;
-        border: 0;
-        font-size: 0.95rem;
-        background: transparent;
-      }
-      .wheel button {
-        width: 32px;
-        height: 32px;
-        background: transparent;
-      }
-      .wheel [data-act="newRoot"] {
-        position: absolute;
-        right: 10%;
-        bottom: 2px;
-        font-size: 1.4rem;
-      }
       .folders {
         gap: 11px 9px;
         background: linear-gradient(#caa5e0, #caa5e0) center/2px 100% no-repeat;
@@ -1374,34 +1311,74 @@
         border: 1px solid #f1c3cc;
       }
       .wheel {
-        overflow: hidden;
+        width: min(100%, 398px);
+        position: relative;
+        margin: 8px auto 12px;
+        user-select: none;
+        -webkit-user-select: none;
       }
-      .wheel:after {
-        bottom: -6%;
-        height: 65%;
-        width: 58%;
-        left: 21%;
+      .wheel-face {
+        display: block;
+        width: 100%;
+        overflow: visible;
+        touch-action: pan-y;
+        cursor: grab;
+        outline-offset: -2px;
+        border-radius: 50% 50% 10px 10px / 92% 92% 8px 8px;
       }
-      .wheel [data-act="turn"] {
+      .wheel-face:active { cursor: grabbing; }
+      .wheel-face:focus-visible { outline: 2px solid #784ead; }
+      .wheel-rotor {
+        transform-box: view-box;
+        transform-origin: 180px 177px;
+      }
+      .wheel-sector { cursor: pointer; }
+      .wheel-sector text {
+        font-size: 14px;
+        font-weight: 720;
+        fill: #45365d;
+        text-anchor: middle;
+        pointer-events: none;
+      }
+      .wheel-sector[data-dial-offset="0"] text {
+        font-size: 17px;
+        font-weight: 800;
+        fill: #38234e;
+      }
+      .wheel-sector path { stroke-linejoin: round; }
+      .wheel-tool {
         position: absolute;
-        top: 28%;
-        font-size: 0.83rem;
-        width: 35%;
-        height: auto;
-        line-height: 1.2;
-        border-radius: 0;
-        color: #75618c;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        bottom: 27px;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        color: #55387e;
+        background: linear-gradient(#fdf9ff, #e9d8f8);
+        border: 1px solid #9475ad;
+        border-radius: 50%;
+        box-shadow: inset 0 2px 0 #fff, 0 2px 0 #ad93be;
+        font-size: 22px;
+        line-height: 1;
       }
-      .wheel [data-id="-1"] {
-        left: 1%;
-        transform: rotate(-29deg);
+      .wheel-tool:hover { background: #fff6ff; }
+      .wheel-tool.choose { left: 4.4%; overflow: hidden; }
+      .wheel-tool.add { right: 4.4%; }
+      .wheel-tool:focus-within { outline: 2px solid #7955a3; }
+      .wheel-tool select {
+        cursor: pointer;
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
       }
-      .wheel [data-id="1"] {
-        right: 1%;
-        transform: rotate(29deg);
+      .wheel-hint {
+        margin-top: -1px;
+        color: #71617c;
+        text-align: center;
+        font-size: .78rem;
+        line-height: 20px;
       }
       .branchhead {
         position: relative;
@@ -1871,16 +1848,12 @@
         phase: "idle",
         generation: 0,
         words: "",
-        extension: "",
-        ref: null,
       };
       function rewindOutput() {
         rig.generation++;
         Object.assign(rig, {
           phase: "idle",
           words: "",
-          extension: "",
-          ref: null,
         });
       }
       function resetRig() {
@@ -2003,7 +1976,7 @@
           return start + outputControls() + back + "</section>";
         const hint =
           slot === "in" && rig.editing && hasMaterial()
-            ? "已采集 · 点按修改"
+            ? (rig.phase === "ready" && role === "ear" ? "点按修订此稿" : "已采集 · 点按修改")
             : role === "mouth"
               ? rig.phase === "gather"
                 ? "二脑整理中…"
@@ -2085,19 +2058,21 @@
         );
       }
       function feedbackText() {
-        return [data.draft.summary, rig.extension].filter(Boolean).join("\n\n");
+        return selectedVersion() ? versionText(selectedVersion()) : "";
       }
       function outputControls() {
         const ready = rig.phase === "ready";
         return (
           '<div class="inner"><div class="head mouth-head">' +
           roleImage("mouth") +
-          '<b>二口</b></div><div class="scriptbox" aria-label="二口反馈">' +
+          '<b>二口 · V' + (data.draft.selected + 1) + '</b></div><div class="scriptbox" aria-label="二口反馈">' +
           safe(ready ? feedbackText() : rig.words) +
           '</div><div class="toolrow">' +
           (ready
-            ? btn("editFeedback", "修改整理稿", "textbtn") +
-              (rig.ref ? btn("note", "看出处", "textbtn", rig.ref.id) : "")
+            ? btn("editFeedback", "读全文 · 选版本", "textbtn") +
+              btn("reviseWithEar", "用二耳修订", "textbtn") +
+              btn("publicEvidence", "查公开资料", "textbtn") +
+              (selectedVersion()?.ref ? btn("note", "看库内出处", "textbtn", selectedVersion().ref.id) : "")
             : btn("skipFeedback", "显示全文", "textbtn")) +
           "</div></div>"
         );
@@ -2146,7 +2121,7 @@
           (ready
             ? '<div class="actions">' +
               btn("keepIdea", icon("idea") + "收为灵感", "btn gold") +
-              btn("keepNote", icon("note") + "收为知识", "btn primary") +
+              btn("keepNote", icon("note") + "收下 V" + (data.draft.selected + 1) + " 为知识", "btn primary") +
               "</div>"
             : '<p class="cue" role="status">' + cue() + "</p>") +
           '<div class="bench" aria-label="待机角色">' +
@@ -2154,69 +2129,254 @@
           "</div></div>"
         );
       }
-      function organize() {
-        const d = data.draft,
-          raw = d.raw.trim();
-        const sentences =
-          raw
-            .match(/[^。！？!?\n]+[。！？!?]?/gu)
-            ?.map((s) => s.trim())
-            .filter(Boolean) || [];
-        const unique = [...new Set(sentences)];
-        const headline =
-          unique[0] || (d.photo ? "已收下一张画面。" : "已收下这段原声。");
-        const rest = unique.slice(1, d.mode === "learn" ? 4 : 2);
-        const summaryText = [
-          short(headline, 170),
-          ...rest.map((s) => short(s, 140)),
-        ].join("\n");
-        const ref = raw ? candidates({ title: "", text: raw })[0] : null;
-        let extension = "";
-        if (ref) {
-          const note = findNote(ref.id);
-          extension =
-            "可以借用《" +
-            note.title +
-            "》里的方法：\n“" +
-            ref.quote +
-            "”\n" +
-            ref.step;
-        } else if (!raw) {
-          extension = d.photo
-            ? "可以补一句：画面中哪个细节值得留下？"
-            : "可以回听原声，补一句最想记住的内容。";
-        } else if (d.mode === "learn") {
-          const question = unique.find((s) =>
-            /[？?]|怎样|如何|为什么|怎么/.test(s),
-          );
-          const plan = unique.find((s) =>
-            /准备|打算|下一步|计划|先试|我要/.test(s),
-          );
-          if (question)
-            extension =
-              "待验证的问题\n" +
-              short(question, 80) +
-              "\n先写下一个可能的答案，再找一个能反驳它的例子。";
-          else if (plan)
-            extension =
-              "可以先试\n" +
-              short(plan, 80) +
-              "\n给这一步定一个可观察的完成标准。";
-          else
-            extension =
-              "想一想\n「" +
-              short(headline.replace(/[。！？!?]$/, ""), 32) +
-              "」在哪个具体场景下成立？可以用一个例子检验。";
-        } else {
-          const question = unique.find((s) => /[？?]|为什么|怎么|如何/.test(s));
-          extension = question
-            ? "可以接着想\n要回答这个问题，最先需要核实哪个条件？"
-            : /准备|打算|计划|先试/.test(raw)
-              ? "可以接着想\n做完哪一个小动作，就能知道这次尝试有没有用？"
-              : "可以接着想\n下次遇到什么情况，你会用上这条记录？";
-        }
-        return { summaryText, extension, ref };
+      function sentencesOf(text) {
+        return [...new Set(text.split(/(?<=[。！？!?])|\n/u).map(s => s.trim()).filter(Boolean))];
       }
+      function summarize(text, limit) {
+        const lines = sentencesOf(text);
+        if (lines.length <= limit) return lines.join("\n");
+        const score = (s, index) =>
+          (/总之|综上|结论|因此|所以|这说明/.test(s) ? 5 : 0) +
+          (/但|例外|仅在|前提|除非/.test(s) ? 4 : 0) +
+          (index === 0 ? 3 : 0) + (/例如|举例/.test(s) ? -1 : 0);
+        return lines.map((s, i) => ({ s, i, score: score(s, i) }))
+          .sort((a, b) => b.score - a.score || a.i - b.i).slice(0, limit)
+          .sort((a, b) => a.i - b.i).map(item => item.s).join("\n");
+      }
+
+      // Only verify a whole, bounded integer equation. Embedded numbers and units
+      // need context and go through the ordinary evidence review.
+      function checkEquation(text) {
+        const match = text.match(/^\s*(-?\d{1,6})\s*([+＋−\-×*÷/])\s*(-?\d{1,6})\s*[=＝]\s*(-?\d{1,12})[。.]?\s*$/u);
+        if (!match) return null;
+        const [, left, op, right, stated] = match;
+        const a = Number(left), b = Number(right);
+        const result = { "+": a+b, "＋": a+b, "-": a-b, "−": a-b,
+          "×": a*b, "*": a*b, "÷": a/b, "/": a/b }[op];
+        if (!Number.isFinite(result)) return ["算式有误。除数为零时，这个商没有定义。", ""];
+        const correct = Number(stated) === result;
+        return [correct ? "成立。按给出的两个数直接计算，等式两边相等。"
+          : "算式有误。左边等于 " + result + "，与写下的 " + stated + " 不符。",
+          "计算结果为 " + left + " " + op + " " + right + " = " + result + "。"];
+      }
+
+      function assess(claim, source) {
+        const math = checkEquation(claim);
+        if (math) return math;
+        if (!claim) return ["材料待补。原声或图片已有留存，目前缺少可供判断的文字。", ""];
+        const lines = sentencesOf(claim);
+        const assertions = new Set(lines.map(s => s.replace(/[。！]$/u, "").trim()));
+        for (const statement of assertions) {
+          const split = statement.match(/^(.+?)不是(.+)$/u);
+          if (split && assertions.has(split[1] + "是" + split[2])) {
+            return ["表述冲突。同一份材料同时写了「" + split[1] + "是" + split[2] +
+              "」和「" + statement + "」。", "先区分两句所指的对象、时间与条件。如果三者相同，需要更正其中一句。"];
+          }
+        }
+        const general = lines.find(s => /所有|任何|总是|一定会|肯定能|必然|百分之百|100%/.test(s)
+          && !/并非|不是所有|不总是|并不|未必|不一定|不必然|[？?]/.test(s));
+        const causal = lines.find(s => /导致|造成|使得|因为/.test(s) && !/未必|并不|不一定|无法确定|是否|[？?]/.test(s));
+        const condition = lines.map(s => s.match(/(?:如果|只要)([^，,。]+?)[，,]?\s*(?:那么|就能|就会|就可以|就)(.+?)[。！]?$/u)).find(Boolean);
+        if (general) return ["适用范围待核对。「" + short(general, 64) + "」含有全称或确定性表述，需要定义、证明或覆盖相应范围的证据。",
+          "逻辑推断 · 一个符合原条件却没有相应结果的例子，就足以推翻这条全称判断。可先限定对象和条件再使用。"];
+        if (condition) return ["条件命题，前提与结果的联系仍待验证。",
+          "逻辑推断 · 即使观察到「" + condition[2] + "」，也不能反推「" + condition[1] + "」一定发生；其他条件也可能得到同一结果。"];
+        if (causal) return ["因果关系待验证。「" + short(causal, 70) + "」提出了原因和结果，单凭这段表述无法排除其他原因。",
+          "验证办法 · 在相似条件下记录有、无该因素时的结果；同时保留可能影响结果的其他变化。"];
+        if (/[？?]$/.test(claim.trim())) return ["待验证的问题。原文尚未给出可以判断真假的结论。",
+          "可先记录一个候选解释，以及能区分它与其他解释的观察结果。"];
+        if (/我(发现|观察|试过|感觉|这次|今天|昨天)|这次|这一次|亲测|我的经验/.test(claim)) return [
+          "可作为个人观察保留。适用范围限于记录中的这次经历。",
+          "逻辑推断 · 再次出现相同结果可增加对规律的信心。换场景前，需要记录当时的对象、条件和例外。"];
+        if (/准备|打算|计划|下一步|我要/.test(claim)) return [
+          "可作为行动计划。成效需要用执行后的结果判断。", "验证办法 · 执行前记下预期结果，完成后对照实际结果，再把偏差补进下一稿。"];
+        return [source ? "已附来源，结论待核对。需要核实出处是否直接支持这段表述及其适用范围。"
+          : "待验证。当前依据是输入者的陈述，尚缺可独立核对的出处。",
+          "验证办法 · 围绕「" + short(lines[0], 50) + "」查找原始定义或实例，核对对象、时间和适用条件。"];
+      }
+
+      function selectedVersion() {
+        const d = data.draft;
+        return d.versions?.[d.selected];
+      }
+      function rememberVersion(v) {
+        const d = data.draft;
+        d.versions ??= [];
+        v.raw = v.parent === null ? d.raw : (d.versions[v.parent]?.raw ?? d.raw);
+        d.versions.push(v);
+        d.selected = d.versions.length - 1;
+        d.review = true;
+        d.summary = v.claim;
+        draftSave();
+      }
+      function organize(claim, label, source = "", parent = null) {
+        const [judgment, inference] = assess(claim, source);
+        const ref = claim ? candidates({ title: "", text: claim })[0] ?? null : null;
+        const related = ref ? "库内关联 · 《" + findNote(ref.id).title + "》\n“" +
+          ref.quote + "”\n" + ref.step + "\n适用条件 · " + ref.limit : "";
+        return { claim: claim || (data.draft.photo ? "已保留一张画面。" : "已保留一段原声。"),
+          judgment, extension: [inference, related].filter(Boolean).join("\n\n"), ref, source, label, parent };
+      }
+      function versionText(v) {
+        return ["合理性判断\n" + v.judgment, "整理稿\n" + v.claim,
+          v.extension && "延伸\n" + v.extension].filter(Boolean).join("\n\n");
+      }
+      function versionOptions() {
+        const d = data.draft;
+        return d.versions.map((v, i) => '<option value="' + i + '"' +
+          (i === d.selected ? " selected" : "") + ">V" + (i + 1) + " · " + safe(v.label) + "</option>").join("");
+      }
+      function restoreFeedback() {
+        const d = data.draft;
+        if (selectedVersion() && d.review) Object.assign(rig, {
+          input: d.photo ? "eye" : "ear", editing: true, panel: false, mouth: true, phase: "ready"
+        });
+      }
+      function reviseWithEar() {
+        const d = data.draft, v = selectedVersion();
+        if (!v || rig.phase !== "ready") return;
+        Object.assign(rig, { input: "ear", editing: true, panel: false });
+        draw();
+        const mode = d.revisionMode || "add";
+        modal("二耳修订 · 基于 V" + (d.selected + 1),
+          '<div class="revision-preview">' + safe(v.claim) + "</div>" +
+          label("修订方式", '<select id="revisionMode">' +
+            [["add","补充材料，重新整理"],["replace","用新表述替换要点"],["short","提炼为短稿"]]
+            .map(([id,name]) => '<option value="' + id + '"' + (mode === id ? " selected" : "") + ">" + name + "</option>").join("") + "</select>") +
+          label("补充或改写内容", '<textarea id="revisionInput" placeholder="写下或用输入法听写；提炼短稿可留空">' +
+            safe(d.revisionInput || "") + "</textarea>") +
+          '<div class="actions">' + btn("dictateRevision", icon("mic") + " 本机听写") +
+          btn("applyRevision", "交给二口生成新版本", "btn primary") + "</div>");
+      }
+      let revisionSpeech = null;
+      async function dictateRevision(button) {
+        if (revisionSpeech) { revisionSpeech.stop(); return; }
+        const input = $("#revisionInput");
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition?.available || !("processLocally" in Recognition.prototype)) {
+          input.focus(); return toast("浏览器没有本机听写，可用输入法麦克风或打字。");
+        }
+        button.disabled = true;
+        try {
+          const available = await Recognition.available({ langs: ["zh-CN"], processLocally: true });
+          if (!input.isConnected || !$("#dialog").open) return;
+          if (available !== "available") {
+            input.focus(); return toast("本机中文听写包不可用，可用输入法麦克风或打字。");
+          }
+          const speech = new Recognition();
+          speech.lang = "zh-CN";
+          speech.processLocally = true;
+          speech.continuous = true;
+          speech.onresult = (event) => {
+            if (!input.isConnected || revisionSpeech !== speech) return;
+            const text = Array.from(event.results).slice(event.resultIndex)
+              .filter(result => result.isFinal).map(result => result[0].transcript).join("");
+            if (text) { input.value += text; data.draft.revisionInput = input.value; draftSave(); }
+          };
+          speech.onerror = () => toast("听写已停止，可在框内继续补充。");
+          speech.onend = () => {
+            if (revisionSpeech === speech) revisionSpeech = null;
+            button.textContent = "本机听写";
+          };
+          speech.start(); revisionSpeech = speech; button.textContent = "结束听写";
+        } catch { toast("本机听写不可用，可用输入法麦克风或打字。"); }
+        finally { button.disabled = false; }
+      }
+      function applyRevision() {
+        const d = data.draft, v = selectedVersion();
+        const mode = $("#revisionMode").value;
+        const input = $("#revisionInput").value.trim();
+        if (!input && mode !== "short") return toast("请先写下补充或新的表述");
+        let claim = input;
+        if (mode === "add") claim = sentencesOf(v.claim + "\n" + input).join("\n");
+        if (mode === "short") {
+          const lines = sentencesOf(v.claim + "\n" + input);
+          const focus = lines.find(s => /因此|所以|结论|这说明/.test(s)) || lines[0];
+          const qualifier = lines.find(s => s !== focus && /但|仅|除非|前提|条件|只在/.test(s));
+          claim = [focus, qualifier].filter(Boolean).join("\n");
+        }
+        if (claim === v.claim) return toast(mode === "short" ? "当前稿已只包含要点，可选「替换要点」继续压缩。" : "本次内容与当前稿相同");
+        const title = { add: "补充整理", replace: "改写", short: "短稿" }[mode];
+        const next = organize(claim, title, v.source, d.selected);
+        d.revisionInput = ""; d.revisionMode = "add";
+        rememberVersion(next);
+        close(); playVersion();
+      }
+      function review() {
+        const d = data.draft, v = selectedVersion();
+        if (!v || rig.phase !== "ready") return;
+        modal("二口整理稿", label("当前归档版本", '<select id="reviewVersion">' + versionOptions() + "</select>") +
+          (v.parent !== null ? '<p class="version-parent">基于 V' + (v.parent + 1) + " 修订</p>" : "") +
+          label("合理性判断", '<textarea id="judgeEdit">' + safe(v.judgment) + "</textarea>") +
+          label("整理稿", '<textarea id="claimEdit">' + safe(v.claim) + "</textarea>") +
+          label("延伸", '<textarea id="extendEdit">' + safe(v.extension) + "</textarea>") +
+          label("来源", '<textarea id="draftSource" placeholder="书名、篇名或网址">' + safe(v.source) + "</textarea>") +
+          '<details><summary>回看原始表达</summary><p class="quote">' + safe((v.raw ?? d.raw) || "仅采集了素材") + "</p></details>" +
+          '<div class="actions">' + btn("saveVersionEdit", "另存修改稿", "btn primary") +
+          btn("useVersion", "使用此版本") + "</div>");
+      }
+      function saveVersionEdit(use = false, switching = false) {
+        const v = selectedVersion(), claim = $("#claimEdit").value.trim();
+        const judgment = $("#judgeEdit").value.trim(), extension = $("#extendEdit").value.trim(),
+          source = $("#draftSource").value.trim();
+        if (!claim || !judgment) { toast("请保留整理稿和合理性判断"); return false; }
+        if (claim === v.claim && judgment === v.judgment && extension === v.extension && source === v.source)
+          { if (use && !switching) close(); else if (!switching) toast("当前已是这一版"); return true; }
+        rememberVersion({ ...v, claim, judgment, extension, source, ref: extension === v.extension ? v.ref : null,
+          label: "手动修订", parent: data.draft.selected });
+        if (!switching) { close(); draw(); }
+        return true;
+      }
+
+      let evidenceRequest = 0;
+      let evidenceHits = [];
+      function publicEvidence() {
+        evidenceRequest++;
+        evidenceHits = [];
+        modal("查公开资料", label("公开检索词", '<input id="publicTerm" maxlength="80" placeholder="例如：间隔重复" autocomplete="off">') +
+          '<p class="version-parent">只有填写的检索词会发送给维基百科。</p>' +
+          btn("searchEvidence", "检索资料", "btn primary") + '<div id="evidenceHits" aria-live="polite"></div>');
+      }
+      async function searchEvidence() {
+        const query = $("#publicTerm").value.trim(), box = $("#evidenceHits");
+        if (!query) return toast("请先填写公开检索词");
+        const request = ++evidenceRequest;
+        evidenceHits = [];
+        box.textContent = "正在检索…";
+        const params = new URLSearchParams({ action: "query", generator: "search", gsrsearch: query,
+          gsrlimit: "3", gsrnamespace: "0", prop: "extracts", exintro: "1", explaintext: "1",
+          exsentences: "2", format: "json", formatversion: "2", origin: "*", redirects: "1" });
+        const ctrl = new AbortController(), timeout = setTimeout(() => ctrl.abort(), 8500);
+        try {
+          const resp = await fetch("https://zh.wikipedia.org/w/api.php?" + params, {
+            signal: ctrl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+          if (!resp.ok) throw Error();
+          const result = await resp.json();
+          if (request !== evidenceRequest || !box.isConnected) return;
+          if (result.error) throw Error();
+          evidenceHits = (result.query?.pages || []).filter(p => p.pageid > 0 && p.title && p.extract)
+            .sort((a,b) => a.index - b.index).map(p => ({title: p.title, extract: p.extract.trim(),
+              url: "https://zh.wikipedia.org/?curid=" + Number(p.pageid)}));
+          box.innerHTML = evidenceHits.map((hit, i) => '<article class="evidence"><b>' +
+            safe(hit.title) + "</b><p>" + safe(hit.extract) + '</p><a target="_blank" rel="noopener noreferrer" href="' +
+            safe(hit.url) + '">读原条目</a> ' + btn("adoptEvidence", "引入新版本", "textbtn", i) + "</article>").join("") ||
+            "未找到带摘要的条目，可调整检索词。";
+        } catch {
+          if (request === evidenceRequest && box.isConnected) box.textContent = "暂时无法连接资料库。可以重试，或在整理稿的来源栏填写已核对的出处。";
+        } finally { clearTimeout(timeout); }
+      }
+      function adoptEvidence(id) {
+        const hit = evidenceHits[Number(id)], v = selectedVersion();
+        if (!hit || !v) return;
+        const citation = "维基百科《" + hit.title + "》 " + hit.url;
+        rememberVersion({ ...v, label: "资料扩展", parent: data.draft.selected,
+          judgment: v.judgment.startsWith("待验证。当前依据是输入者的陈述")
+            ? "待验证。已附相关公开条目，仍需核对摘录是否支持本稿的具体表述。" : v.judgment,
+          extension: [v.extension, "公开资料摘录 · 《" + hit.title + "》\n" + hit.extract].filter(Boolean).join("\n\n"),
+          source: [v.source, citation].filter(Boolean).join("\n") });
+        close(); playVersion();
+      }
+
       function skipFeedback() {
         if (!["gather", "speaking"].includes(rig.phase)) return;
         rig.generation++;
@@ -2230,12 +2390,20 @@
         if (!rig.input || !rig.editing || !hasMaterial())
           return toast("先点输入槽里的角色，留下一条记录");
         if (rig.phase === "gather" || rig.phase === "speaking") return;
+        const d = data.draft;
+        if (!d.review || !selectedVersion()) {
+          // A pre-versioning backup may already contain a user-edited summary.
+          const legacy = d.review && !d.versions?.length;
+          const claim = legacy ? [d.summary || d.raw, d.reply].filter(Boolean).join("\n") : d.raw;
+          const result = organize(claim.trim(), legacy ? "原整理稿" :
+            (d.versions?.length ? "重新整理" : "初稿"), d.source);
+          if (!legacy && claim.trim()) result.claim = summarize(claim, d.mode === "learn" ? 4 : 2);
+          rememberVersion(result);
+        }
+        return playVersion();
+      }
+      async function playVersion() {
         const version = ++rig.generation;
-        const result = organize();
-        if (!data.draft.review) data.draft.summary = result.summaryText;
-        data.draft.review = true;
-        rig.ref = result.ref;
-        rig.extension = result.extension;
         rig.words = "";
         rig.phase = "gather";
         rig.panel = false;
@@ -2269,33 +2437,6 @@
           rig.phase = "ready";
           draw();
         }
-      }
-      function review() {
-        const d = data.draft;
-        if (rig.phase !== "ready") return;
-        modal(
-          "修改整理稿",
-          label(
-            "整理稿",
-            '<textarea id="summary">' + safe(d.summary) + "</textarea>",
-          ) +
-            label(
-              "我的补充",
-              '<textarea id="reply" placeholder="选填">' +
-                safe(d.reply) +
-                "</textarea>",
-            ) +
-            label(
-              "来源",
-              '<input id="source" placeholder="文章、书名或链接" value="' +
-                safe(d.source) +
-                '">',
-            ) +
-            '<details><summary>回看原始表达</summary><p class="quote">' +
-            safe(d.raw || "仅采集了素材") +
-            "</p></details>" +
-            btn("close", "回到协作台", "btn primary"),
-        );
       }
       let photoPending = false;
       async function collectPhoto(file) {
@@ -2467,11 +2608,63 @@
         );
       }
       let librarySearchOpen = false;
-      function neighborTitle(delta, top) {
-        const roots = dirs().filter((f) => !f.parent);
-        if (roots.length < 2) return "";
-        const i = roots.findIndex((f) => f.id === top?.id);
-        return safe(roots[(i + delta + roots.length) % roots.length].name);
+      const dialStep = 45;
+      const rootDirs = () => dirs().filter((f) => !f.parent);
+      const wrapIndex = (index, length) => ((index % length) + length) % length;
+
+      function memoryWheel(roots, top) {
+        const current = Math.max(0, roots.findIndex((root) => root.id === top?.id));
+        // Eight physical sectors pass the pointer. Offscreen sectors are filled
+        // with neighboring directories again after each detent, even for long lists.
+        const tones = ["#e3d0f3", "#eedcfa", "#d4e9e5", "#f4dcde", "#f0e2cb"];
+        let sectors = "";
+        for (let offset = -3; offset <= 4; offset++) {
+          const index = roots.length ? wrapIndex(current + offset, roots.length) : 0;
+          const root = roots[index];
+          const name = root && (roots.length > 1 || offset === 0) ? root.name : "";
+          const label = Array.from(name).length > 6 ? short(name, 5) + "…" : name;
+          sectors += `<g class="wheel-sector" data-dial-offset="${offset}" transform="rotate(${offset * dialStep} 180 177)">
+            <title>${safe(name)}</title>
+            <path d="M117.24 25.48 A164 164 0 0 1 242.76 25.48 L217.12 87.38 A97 97 0 0 0 142.88 87.38 Z"
+              fill="${tones[index % tones.length]}" stroke="#bca2ce" stroke-width="1"/>
+            <path d="M121 29 Q180 5 239 29" fill="none" stroke="#fff9" stroke-width="2"/>
+            <text x="180" y="51" dy=".35em">${safe(label)}</text>
+            <path d="M175 72h10" stroke="#aa91bc" stroke-width="2" stroke-linecap="round"/>
+          </g>`;
+        }
+        const attrs = roots.length
+          ? `role="slider" tabindex="0" aria-label="一级目录转盘" aria-valuemin="1" aria-valuemax="${roots.length}" aria-valuenow="${current + 1}" aria-valuetext="${safe(top?.name)}"`
+          : 'role="img" aria-label="空目录转盘"';
+        return `<div class="wheel">
+          <svg xmlns="http://www.w3.org/2000/svg" class="wheel-face" viewBox="0 0 360 191" ${attrs}>
+            <defs>
+              <clipPath id="dial-cut"><path d="M8 177a172 172 0 0 1 344 0Z"/></clipPath>
+              <linearGradient id="dial-metal" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#fff9ff"/><stop offset=".5" stop-color="#d5bfec"/><stop offset="1" stop-color="#a38db9"/>
+              </linearGradient>
+              <linearGradient id="dial-well" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#c3a7dc"/><stop offset=".22" stop-color="#e9d8fa"/><stop offset="1" stop-color="#f8eefe"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="180" cy="181" rx="163" ry="6" fill="#875aa6" opacity=".13"/>
+            <path d="M8 177a172 172 0 0 1 344 0v3q0 3-4 3H12q-4 0-4-3Z" fill="url(#dial-metal)" stroke="#ac93bc"/>
+            <g clip-path="url(#dial-cut)">
+              <g class="wheel-rotor">${sectors}</g>
+              <path d="M8 177q1-18 4-34h49q12 0 15 11l6 23ZM352 177q-1-18-4-34h-49q-12 0-15 11l-6 23Z"
+                fill="url(#dial-metal)" stroke="#b69bc7"/>
+              <path d="M83 177a97 97 0 0 1 194 0Z" fill="url(#dial-well)" stroke="#af95c1" stroke-width="2"/>
+              <path d="M89 176a91 91 0 0 1 182 0" fill="none" stroke="#fff9" stroke-width="2"/>
+              <image href="${art.brain}" x="78" y="104" width="204" height="105" aria-hidden="true" pointer-events="none"/>
+            </g>
+            <path d="M8 177h344" stroke="#8d739f" stroke-width="1.5"/>
+            <path d="M175 5q5-3 10 0l-3 12q-2 5-4 0Z" fill="#714b95" stroke="#fff6ff" stroke-width="1.5" pointer-events="none"/>
+          </svg>
+          <label class="wheel-tool choose" title="选择一级目录">${icon("folder")}
+            <select id="wheel" aria-label="选择一级目录"${roots.length ? "" : " disabled"}>${opts(roots, top?.id)}</select>
+          </label>
+          <button class="wheel-tool add" data-act="newRoot" aria-label="新增一级目录" title="新增一级目录">＋</button>
+          <div class="wheel-hint">${roots.length > 1 ? "左右拨动切换目录" : "点 ＋ 添加一级目录"}</div>
+        </div>`;
       }
       function library() {
         const all = dirs();
@@ -2494,16 +2687,8 @@
           safe(query) +
           '" placeholder="搜索标题、原文或整理稿"><div id="tree" ' +
           (query ? "hidden" : "") +
-          '><div class="wheel"><button data-act="turn" data-id="-1" aria-label="上一个一级目录">' +
-          neighborTitle(-1, top) +
-          '</button><select id="wheel" aria-label="一级目录">' +
-          opts(
-            all.filter((f) => !f.parent),
-            top?.id,
-          ) +
-          '</select><button data-act="newRoot" aria-label="新增一级目录">＋</button><button data-act="turn" data-id="1" aria-label="下一个一级目录">' +
-          neighborTitle(1, top) +
-          '</button></div><div class="crumbs">' +
+          '>' + memoryWheel(all.filter((f) => !f.parent), top) +
+          '<div class="crumbs">' +
           chain
             .map((f) => btn("folder", safe(f.name), "dropzone", f.id))
             .join(" / ") +
@@ -2591,27 +2776,24 @@
           toast("请先点二口整理这条记录");
           return;
         }
-        const text =
-          [
-            d.review ? d.summary.trim() || d.raw.trim() : d.raw.trim(),
-            d.reply.trim(),
-          ]
-            .filter(Boolean)
-            .join("\n\n") || "语音记录";
+        const v = selectedVersion();
+        if (!v) return toast("请先选择整理稿版本");
+        const text = versionText(v);
         const n = {
           id: uid(),
           kind,
-          title: short(text.split(/\n|[。！？]/u).find(Boolean) || text, 28),
+          title: short(v.claim.split(/\n|[。！？]/u).find(Boolean) || v.claim, 28),
           text,
-          raw: d.raw,
-          summary: d.summary,
-          source: d.source,
+          raw: v.raw ?? d.raw,
+          summary: v.claim,
+          selectedVersion: d.selected + 1,
+          source: v.source,
           audio: d.audio,
           photo: d.photo || "",
-          extension: rig.extension,
+          extension: "",
           dir: "",
           links: [],
-          refs: rig.ref ? [rig.ref] : [],
+          refs: v.ref ? [v.ref] : [],
           updated: stamp(),
           created: stamp(),
         };
@@ -2663,9 +2845,9 @@
             (n.audio
               ? '<audio controls src="' + safe(n.audio) + '"></audio>'
               : "") +
-            '<details><summary>原始记录与初次整理稿</summary><p class="quote">' +
+            '<details><summary>' + (n.selectedVersion ? '原始记录与选定稿 V' + safe(n.selectedVersion) : '原始记录与初次整理稿') + '</summary><p class="quote">' +
             safe(n.raw || (n.photo ? "图片记录" : "语音记录")) +
-            '</p><small>初次整理稿</small><p class="wrap">' +
+            '</p><small>' + (n.selectedVersion ? '选定稿要点' : '初次整理稿') + '</small><p class="wrap">' +
             safe(n.summary || "未生成") +
             "</p></details>" +
             (n.kind === "note"
@@ -3131,6 +3313,17 @@
           !audio(s.draft.audio)
         )
           return false;
+        const d = s.draft;
+        const validRef = (r) => obj(r) && id(r.id) && str(r.quote) && str(r.step);
+        if (d.versions !== undefined && (
+          !Array.isArray(d.versions) || !Number.isInteger(d.selected) ||
+          d.selected < 0 || d.selected >= d.versions.length ||
+          !d.versions.every((v, i) => obj(v) &&
+            ["claim", "label", "source", "judgment", "extension"].every(k => str(v[k])) &&
+            (v.raw === undefined || str(v.raw)) &&
+            (v.ref === null || validRef(v.ref)) &&
+            (v.parent === null || (Number.isInteger(v.parent) && v.parent >= 0 && v.parent < i)))
+        )) return false;
         const all = [...s.folders, ...s.notes];
         if (
           all.some(
@@ -3153,6 +3346,7 @@
         return s.notes.every(
           (n) =>
             ["idea", "note"].includes(n.kind) &&
+            (n.selectedVersion === undefined || (Number.isInteger(n.selectedVersion) && n.selectedVersion > 0)) &&
             [
               "title",
               "text",
@@ -3320,17 +3514,114 @@
           recordPending = false;
         }
       }
-      function turn(delta) {
-        const top = ancestors(folder)[0],
-          all = dirs().filter((f) => !f.parent);
-        if (!all.length) return;
-        folder =
-          all[
-            (all.findIndex((f) => f.id === top?.id) + delta + all.length) %
-              all.length
-          ].id;
-        draw();
+      function dialAngle(rotor) {
+        const transform = getComputedStyle(rotor).transform;
+        if (transform === "none") return 0;
+        const matrix = new DOMMatrixReadOnly(transform);
+        return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
       }
+
+      function settleDial(from) {
+        const rotor = $(".wheel-rotor");
+        if (!rotor) return;
+        rotor.getAnimations().forEach((animation) => animation.cancel());
+        rotor.style.transform = "";
+        if (Math.abs(from) < .5 || data.still || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        rotor.animate([
+          { transform: `rotate(${from}deg)` },
+          { transform: "rotate(0deg)" },
+        ], { duration: 310, easing: "cubic-bezier(.2,.78,.2,1)" });
+      }
+
+      function turn(delta, from = 0) {
+        const roots = rootDirs();
+        if (!roots.length) return;
+        if (roots.length === 1) delta = 0;
+        const index = roots.findIndex((f) => f.id === ancestors(folder)[0]?.id);
+        folder = roots[wrapIndex(index + delta, roots.length)].id;
+        draw();
+        settleDial(from + delta * dialStep);
+      }
+
+      function selectDialRoot(id) {
+        const roots = rootDirs();
+        const current = roots.findIndex((root) => root.id === ancestors(folder)[0]?.id);
+        const chosen = roots.findIndex((root) => root.id === id);
+        if (chosen < 0) return;
+        let delta = wrapIndex(chosen - current, roots.length);
+        if (delta > roots.length / 2) delta -= roots.length;
+        if (Math.abs(delta) <= 2) turn(delta, dialAngle($(".wheel-rotor")));
+        else {
+          folder = id;
+          draw();
+        }
+      }
+
+      let dialDrag = null;
+      document.addEventListener("pointerdown", (event) => {
+        const face = event.target.closest(".wheel-face");
+        if (!face || busy || !event.isPrimary || event.button !== 0 || dialDrag) return;
+        const rotor = face.querySelector(".wheel-rotor");
+        const rect = face.getBoundingClientRect();
+        const start = dialAngle(rotor);
+        rotor.getAnimations().forEach((animation) => animation.cancel());
+        rotor.style.transform = `rotate(${start}deg)`;
+        const cx = rect.left + rect.width * .5;
+        const cy = rect.top + rect.width * (177 / 360);
+        dialDrag = {
+          face, rotor, start, cx, cy, angle: start, pointerId: event.pointerId,
+          x: event.clientX, y: event.clientY, width: rect.width, moved: false,
+          offset: Number(event.target.closest("[data-dial-offset]")?.dataset.dialOffset || 0),
+        };
+        face.setPointerCapture(event.pointerId);
+      });
+
+      document.addEventListener("pointermove", (event) => {
+        const d = dialDrag;
+        if (!d || event.pointerId !== d.pointerId) return;
+        const dx = event.clientX - d.x, dy = event.clientY - d.y;
+        if (!d.moved && Math.hypot(dx, dy) < 5) return;
+        d.moved = true;
+        const ax = d.x - d.cx, ay = d.y - d.cy;
+        const bx = event.clientX - d.cx, by = event.clientY - d.cy;
+        const angular = Math.atan2(ax * by - ay * bx, ax * bx + ay * by) * 180 / Math.PI;
+        const linear = dx * 175 / d.width;
+        const useLinear = Math.hypot(ax, ay) < d.width / 4 ||
+          (Math.abs(dx) > 2 * Math.abs(dy) && Math.abs(angular) < Math.abs(linear) / 2);
+        d.angle = Math.max(-dialStep * 1.9, Math.min(dialStep * 1.9,
+          d.start + (useLinear ? linear : angular)));
+        d.rotor.style.transform = `rotate(${d.angle}deg)`;
+      });
+
+      function finishDial(event) {
+        const d = dialDrag;
+        if (!d || event.pointerId !== d.pointerId) return;
+        dialDrag = null;
+        if (!d.face.isConnected) return;
+        if (event.type === "pointercancel" || event.type === "lostpointercapture") {
+          settleDial(d.angle);
+          return;
+        }
+        const delta = d.moved ? -Math.round(d.angle / dialStep) : d.offset;
+        if (delta && rootDirs().length > 1) turn(delta, d.angle);
+        else settleDial(d.angle);
+      }
+      document.addEventListener("pointerup", finishDial);
+      document.addEventListener("pointercancel", finishDial);
+      document.addEventListener("lostpointercapture", finishDial);
+      document.addEventListener("keydown", (event) => {
+        if (!event.target.matches(".wheel-face") || busy) return;
+        const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[event.key];
+        if (!delta && !["Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        if (delta) turn(delta, dialAngle($(".wheel-rotor")));
+        else {
+          const roots = rootDirs();
+          selectDialRoot(roots[event.key === "Home" ? 0 : roots.length - 1].id);
+        }
+        $(".wheel-face")?.focus({ preventScroll: true });
+      });
+
       async function action(act, id, el) {
         if (busy) return;
         if (
@@ -3373,6 +3664,7 @@
               break;
             }
             if (id === rig.input) {
+              if (id === "ear" && rig.phase === "ready") return reviseWithEar();
               rig.editing = true;
               rig.panel = true;
               draw();
@@ -3387,6 +3679,14 @@
           case "skipFeedback":
             skipFeedback();
             break;
+          case "publicEvidence": return publicEvidence();
+          case "searchEvidence": return searchEvidence();
+          case "adoptEvidence": return adoptEvidence(id);
+          case "reviseWithEar": return reviseWithEar();
+          case "applyRevision": return applyRevision();
+          case "dictateRevision": return dictateRevision(el);
+          case "saveVersionEdit": return saveVersionEdit();
+          case "useVersion": return saveVersionEdit(true);
           case "editFeedback":
             review();
             break;
@@ -3457,9 +3757,6 @@
           case "folder":
             folder = id;
             draw();
-            break;
-          case "turn":
-            turn(Number(id));
             break;
           case "newRoot":
           case "newChild":
@@ -3635,6 +3932,7 @@
                 () => {
                   imported = null;
                   resetRig();
+                  restoreFeedback();
                   close();
                   navTo(1);
                   toast("备份已恢复");
@@ -3659,8 +3957,19 @@
       });
       document.addEventListener("change", (e) => {
         if (e.target.id === "wheel") {
-          folder = e.target.value;
-          draw();
+          selectDialRoot(e.target.value);
+          $("#wheel")?.focus({ preventScroll: true });
+        }
+        if (e.target.id === "reviewVersion") {
+          const index = Number(e.target.value);
+          if (!saveVersionEdit(false, true)) { e.target.value = data.draft.selected; return; }
+          data.draft.selected = index;
+          data.draft.summary = selectedVersion().claim;
+          draftSave(); draw(); review();
+        }
+        if (e.target.id === "revisionMode") {
+          data.draft.revisionMode = e.target.value;
+          draftSave();
         }
         if (["cameraFile", "galleryFile"].includes(e.target.id))
           collectPhoto(e.target.files[0]);
@@ -3668,30 +3977,29 @@
       });
       document.addEventListener("input", (e) => {
         const { id, value } = e.target;
-        if (["raw", "summary", "source", "reply"].includes(id)) {
-          data.draft[id] = value;
-          if (id === "raw") {
-            if (rig.phase !== "idle") {
-              rewindOutput();
-              const out = $('[data-socket="out"]');
-              if (out) out.outerHTML = socket("out");
-              const lab = $(".lab");
-              if (lab) {
-                lab.className = "lab idle";
-                const note = lab.querySelector(".cue,.actions");
-                if (note) {
-                  const cueLine = document.createElement("p");
-                  cueLine.className = "cue";
-                  cueLine.textContent = cue();
-                  note.replaceWith(cueLine);
-                }
+        if (id === "revisionInput") { data.draft.revisionInput = value; draftSave(); }
+        if (id === "raw") {
+          data.draft.raw = value;
+          if (rig.phase !== "idle") {
+            rewindOutput();
+            const out = $('[data-socket="out"]');
+            if (out) out.outerHTML = socket("out");
+            const lab = $(".lab");
+            if (lab) {
+              lab.className = "lab idle";
+              const note = lab.querySelector(".cue,.actions");
+              if (note) {
+                const cueLine = document.createElement("p");
+                cueLine.className = "cue";
+                cueLine.textContent = cue();
+                note.replaceWith(cueLine);
               }
             }
-            data.draft.review = false;
-            data.draft.summary = "";
-            const status = $("#draftstatus");
-            if (status) status.textContent = "正在保存";
           }
+          data.draft.review = false;
+          data.draft.summary = "";
+          const status = $("#draftstatus");
+          if (status) status.textContent = "正在保存";
           draftSave();
         }
         if (id === "query") {
@@ -3705,6 +4013,7 @@
         }
       });
       $("#dialog").addEventListener("close", () => {
+        if (revisionSpeech) { revisionSpeech.abort(); revisionSpeech = null; }
         imported = null;
         draw();
       });
@@ -3779,7 +4088,7 @@
           if (
             e.touches.length !== 1 ||
             e.target.closest(
-              "button,input,select,textarea,audio,.ball,dialog,.socket,.bench",
+              "button,input,select,textarea,audio,.ball,dialog,.socket,.bench,.wheel",
             )
           ) {
             swipe = null;
@@ -3789,7 +4098,6 @@
           swipe = {
             x: t.clientX,
             y: t.clientY,
-            wheel: !!e.target.closest(".wheel"),
           };
         },
         { passive: true },
@@ -3802,8 +4110,7 @@
             x = t.clientX - swipe.x,
             y = t.clientY - swipe.y;
           if (Math.abs(x) > 55 && Math.abs(x) > 2 * Math.abs(y)) {
-            if (swipe.wheel) turn(x < 0 ? 1 : -1);
-            else navTo(Math.min(2, Math.max(0, page + (x < 0 ? 1 : -1))));
+            navTo(Math.min(2, Math.max(0, page + (x < 0 ? 1 : -1))));
           }
           swipe = null;
         },
@@ -3813,7 +4120,7 @@
         "--brain-image",
         "url(" + art.brain + ")",
       );
-      openStore().then(draw);
+      openStore().then(() => { restoreFeedback(); draw(); });
     </script>
   </body>
 </html>
