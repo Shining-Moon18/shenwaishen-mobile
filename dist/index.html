@@ -348,9 +348,6 @@
         padding: 12px 14px;
         margin: 8px 0;
       }
-      .card.idea {
-        border-left: 4px solid #dca439;
-      }
       .card .open {
         padding: 0;
         width: 100%;
@@ -493,6 +490,31 @@
       #panel {
         padding: 16px;
       }
+      .transfer { display: grid; gap: 16px; }
+      .transfer h3 { margin: 0 0 8px; font-size: 1rem; }
+      .transfer .ai-export {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        text-align: left; color: #473064; border: 1px solid #d3bceb;
+        border-radius: 17px; padding: 13px 15px;
+        background: linear-gradient(120deg, #e6d9fa, #fcf2fa); box-shadow: 0 3px 0 #d8c5ec;
+      }
+      .ai-export > .icon { width: 32px; height: 32px; }
+      .ai-export b, .ai-export small { display: block; }
+      .ai-export small { font-size: .82rem; margin-top: 2px; }
+      .transfer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+      .transfer-card {
+        display: grid; justify-items: center; align-content: center; gap: 5px;
+        min-height: 75px; padding: 8px 2px; border: 1px solid #dfd2ec; border-radius: 13px;
+        background: #f0e8fa; color: #603e82; font-size: .92rem; font-weight: 650;
+      }
+      .transfer-card .icon { height: 24px; width: 24px; }
+      .transfer-card.gold { background: #fff1d5; border-color: #ecd8b1; color: #82551c; }
+      .transfer-card.mint { background: #e1f4ee; border-color: #b9e1d8; color: #2f655e; }
+      .transfer-card:active, .ai-export:active { filter: brightness(.97); }
+      .transfer-import { width: 100%; margin-top: 10px; }
+      .transfer-other { padding-top: 10px; border-top: 1px solid var(--line); }
+      .transfer-other summary { color: var(--muted); cursor: pointer; font-size: .9rem; }
+      .transfer-other .stack { margin-top: 10px; }
       label.field {
         display: block;
         font-weight: 650;
@@ -1009,15 +1031,25 @@
       .scriptbox:empty {
         display: none;
       }
-      .words {
-        animation: word-in 0.22s ease-out both;
+      .mouth-actor { position: relative; display: inline-flex; flex: none; }
+      .mouth-syllable {
+        position: absolute; z-index: 1; left: 56%; top: 48%; opacity: 0;
+        color: #934655; font-size: .78rem; font-weight: 700; line-height: 1;
+        pointer-events: none;
+        animation: speak-syllable .3s ease-out both;
+      }
+      @keyframes speak-syllable {
+        from { opacity: 0; transform: translate(0, 0) scale(.55); }
+        30% { opacity: .9; }
+        to { opacity: 0; transform: translate(9px, 14px) scale(.95); }
       }
       .mouth-head {
         transform-origin: top left;
         animation: mouth-to-corner 0.46s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
-      .speaking .mouth-head .sprite {
-        animation: talk 0.27s infinite alternate;
+      .speaking .mouth-actor .sprite { transform-origin: 50% 70%; }
+      .speaking .mouth-actor:has(.mouth-syllable) .sprite {
+        animation: talk .15s ease-in-out infinite alternate;
       }
       .mouth-head b {
         color: #774963;
@@ -1038,7 +1070,7 @@
       }
       .revision-preview { max-height: 8rem; overflow: auto; white-space: pre-wrap; }
       .version-parent { font-size: .85rem; color: #715d77; }
-      .lab.ready .socket.out .scriptbox { max-height: 8rem; }
+      .lab.ready .socket.out .scriptbox { min-height: 4.6em; max-height: 8rem; }
       .inner .toolrow > * {
         flex: auto;
       }
@@ -1161,15 +1193,6 @@
           transform: scale(1.08, 0.72) rotate(-4deg);
         }
       }
-      @keyframes word-in {
-        from {
-          opacity: 0;
-          filter: blur(1px);
-        }
-        to {
-          opacity: 1;
-        }
-      }
       @keyframes lift-in {
         from {
           opacity: 0.3;
@@ -1197,23 +1220,6 @@
         border-radius: 8px;
         background: #c39bef;
         transform: none;
-      }
-      .card.idea {
-        background: linear-gradient(135deg, #fff3dc, #fff8f0);
-        border: 2px solid #fffc;
-        box-shadow: 0 5px 15px #c58c6721;
-        border-radius: 20px;
-      }
-      .card.idea .open:before {
-        content: "✦";
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        background: linear-gradient(135deg, #ffdd7d, #e6a02c);
-        color: white;
-        border-radius: 10px;
-        margin-bottom: 8px;
       }
       .screenhead {
         position: relative;
@@ -1294,16 +1300,6 @@
       @keyframes hear {
         to {
           transform: rotate(-9deg) scale(1.17);
-        }
-      }
-      .lab.speaking .words {
-        display: inline-block;
-        animation: spit 0.24s ease-out both;
-      }
-      @keyframes spit {
-        from {
-          opacity: 0.1;
-          transform: translate(-4px, -3px) scale(0.94);
         }
       }
       .lab.speaking .scriptbox,
@@ -1440,35 +1436,87 @@
         margin-top: 7px;
         font-size: 0.83rem;
       }
-      .card.idea:first-child,
-      .card.idea:first-of-type {
+      .idea-card {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin: 10px 0;
+        padding: 14px;
+        border: 1px solid #e7dce5;
+        border-radius: 18px;
+        background: linear-gradient(110deg, #fff9f2, #fffdfb 72%);
+        box-shadow: 0 3px 10px #6c4c5f0b;
+      }
+      .idea-card.is-lit {
+        border-color: #e8c77e;
+        background: linear-gradient(115deg, #fff0c8, #fff9ef 70%);
+        box-shadow: 0 3px 12px #c88a3820;
+      }
+      .idea-copy {
+        flex: 1;
+        min-width: 0;
+        padding: 5px 0;
+        text-align: left;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+      }
+      .idea-copy span {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+      }
+      .idea-light {
         position: relative;
-        margin-top: 22px;
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        min-width: 48px;
+        padding: 4px 1px;
+        color: #736074;
+        font-size: .8rem;
       }
-      .card.idea:first-child:before {
-        content: "✦";
-        position: absolute;
-        right: 18%;
-        top: -17px;
-        font-size: 1.1rem;
-        line-height: 27px;
-        text-align: center;
-        width: 27px;
-        color: white;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #ffe39b, #f5a723);
-        box-shadow: 0 0 12px #ffcd6eab;
+      .idea-light .icon {
+        display: block;
+        width: 35px;
+        height: 35px;
+        padding: 5px;
+        background: #f3ecf2;
+        color: #9b829a;
+        border-radius: 12px;
       }
-      .card.idea:first-child:after {
+      .is-lit .idea-light { color: #885511; }
+      .is-lit .idea-light .icon {
+        background: linear-gradient(145deg, #fff1ad, #ffc554);
+        color: #9e5f0e;
+        fill: #fff9d9;
+        box-shadow: 0 0 12px #ffc64c58, inset 0 0 0 1px #f6ca70;
+      }
+      .idea-spark .idea-light .icon { animation: star-ignite .55s ease-out; }
+      .idea-spark .idea-light:before {
         content: "";
         position: absolute;
-        right: 8%;
-        top: -12px;
-        width: 10%;
-        height: 7px;
-        border-top: 3px solid #f2c472;
-        border-radius: 70%;
-        transform: rotate(-12deg);
+        width: 4px;
+        height: 4px;
+        top: 19px;
+        left: calc(50% - 2px);
+        border-radius: 50%;
+        box-shadow: 0 -19px #eeb351, 18px -6px #d894b1, 12px 16px #f1aa49,
+          -12px 16px #b999ce, -18px -6px #e7b752;
+        opacity: 0;
+        pointer-events: none;
+        animation: star-motes .65s ease-out;
+      }
+      @keyframes star-ignite {
+        0% { transform: scale(.82) rotate(-10deg); }
+        45% { transform: scale(1.19) rotate(7deg); }
+        100% { transform: scale(1); }
+      }
+      @keyframes star-motes {
+        0% { transform: scale(.4); opacity: 0; }
+        25% { opacity: 1; }
+        100% { transform: scale(1.42); opacity: 0; }
       }
     </style>
   </head>
@@ -1646,8 +1694,13 @@
             r.onsuccess = () => ok(r.result);
             r.onerror = () => no(r.error);
           });
-          const fallback = localStorage.getItem(key);
-          data = saved || (fallback && JSON.parse(fallback)) || data;
+          if (saved) data = saved;
+          else {
+            try {
+              const fallback = localStorage.getItem(key);
+              if (fallback) data = JSON.parse(fallback);
+            } catch { /* IndexedDB still works if local storage is unavailable. */ }
+          }
           backend = "idb";
         } catch {
           try {
@@ -1858,12 +1911,17 @@
       }
       function resetRig() {
         rewindOutput();
-        Object.assign(rig, {
-          input: "",
-          mouth: false,
-          editing: false,
-          pick: "",
-        });
+        Object.assign(rig, { editing: false, panel: false, pick: "" });
+      }
+      const slotKey = key + "-equipped";
+      function rememberSlots() {
+        const slots = { input: rig.input, mouth: rig.mouth };
+        try {
+          localStorage.setItem(slotKey, JSON.stringify(slots));
+        } catch {
+          data.equipment = slots;
+          draftSave();
+        }
       }
       function hasMaterial() {
         const d = data.draft;
@@ -1891,6 +1949,7 @@
           rig.input = role;
           rig.editing = false;
         }
+        rememberSlots();
         draw();
         document
           .querySelector('[data-act="activate"][data-id="' + role + '"]')
@@ -1907,6 +1966,7 @@
           rig.editing = false;
         } else rig.mouth = false;
         rig.pick = "";
+        rememberSlots();
         draw();
       }
       function parked(role) {
@@ -2064,7 +2124,7 @@
         const ready = rig.phase === "ready";
         return (
           '<div class="inner"><div class="head mouth-head">' +
-          roleImage("mouth") +
+          '<span class="mouth-actor" aria-hidden="true">' + roleImage("mouth") + '</span>' +
           '<b>二口 · V' + (data.draft.selected + 1) + '</b></div><div class="scriptbox" aria-label="二口反馈">' +
           safe(ready ? feedbackText() : rig.words) +
           '</div><div class="toolrow">' +
@@ -2155,44 +2215,36 @@
           "×": a*b, "*": a*b, "÷": a/b, "/": a/b }[op];
         if (!Number.isFinite(result)) return ["算式有误。除数为零时，这个商没有定义。", ""];
         const correct = Number(stated) === result;
-        return [correct ? "成立。按给出的两个数直接计算，等式两边相等。"
-          : "算式有误。左边等于 " + result + "，与写下的 " + stated + " 不符。",
-          "计算结果为 " + left + " " + op + " " + right + " = " + result + "。"];
+        return [correct ? "已复算，等式两边相等。"
+          : "算式有误。" + left + " " + op + " " + right + " = " + result + "。", ""];
       }
 
       function assess(claim, source) {
         const math = checkEquation(claim);
         if (math) return math;
-        if (!claim) return ["材料待补。原声或图片已有留存，目前缺少可供判断的文字。", ""];
+        if (!claim) return ["尚无文字可供核对。", ""];
         const lines = sentencesOf(claim);
         const assertions = new Set(lines.map(s => s.replace(/[。！]$/u, "").trim()));
         for (const statement of assertions) {
           const split = statement.match(/^(.+?)不是(.+)$/u);
           if (split && assertions.has(split[1] + "是" + split[2])) {
             return ["表述冲突。同一份材料同时写了「" + split[1] + "是" + split[2] +
-              "」和「" + statement + "」。", "先区分两句所指的对象、时间与条件。如果三者相同，需要更正其中一句。"];
+              "」和「" + statement + "」。", ""];
           }
         }
         const general = lines.find(s => /所有|任何|总是|一定会|肯定能|必然|百分之百|100%/.test(s)
           && !/并非|不是所有|不总是|并不|未必|不一定|不必然|[？?]/.test(s));
         const causal = lines.find(s => /导致|造成|使得|因为/.test(s) && !/未必|并不|不一定|无法确定|是否|[？?]/.test(s));
         const condition = lines.map(s => s.match(/(?:如果|只要)([^，,。]+?)[，,]?\s*(?:那么|就能|就会|就可以|就)(.+?)[。！]?$/u)).find(Boolean);
-        if (general) return ["适用范围待核对。「" + short(general, 64) + "」含有全称或确定性表述，需要定义、证明或覆盖相应范围的证据。",
-          "逻辑推断 · 一个符合原条件却没有相应结果的例子，就足以推翻这条全称判断。可先限定对象和条件再使用。"];
+        if (general) return ["适用范围待核对。「" + general.match(/所有|任何|总是|一定会|肯定能|必然|百分之百|100%/)[0] +
+          "」把结论扩展到了整个范围。", ""];
         if (condition) return ["条件命题，前提与结果的联系仍待验证。",
-          "逻辑推断 · 即使观察到「" + condition[2] + "」，也不能反推「" + condition[1] + "」一定发生；其他条件也可能得到同一结果。"];
-        if (causal) return ["因果关系待验证。「" + short(causal, 70) + "」提出了原因和结果，单凭这段表述无法排除其他原因。",
-          "验证办法 · 在相似条件下记录有、无该因素时的结果；同时保留可能影响结果的其他变化。"];
-        if (/[？?]$/.test(claim.trim())) return ["待验证的问题。原文尚未给出可以判断真假的结论。",
-          "可先记录一个候选解释，以及能区分它与其他解释的观察结果。"];
-        if (/我(发现|观察|试过|感觉|这次|今天|昨天)|这次|这一次|亲测|我的经验/.test(claim)) return [
-          "可作为个人观察保留。适用范围限于记录中的这次经历。",
-          "逻辑推断 · 再次出现相同结果可增加对规律的信心。换场景前，需要记录当时的对象、条件和例外。"];
-        if (/准备|打算|计划|下一步|我要/.test(claim)) return [
-          "可作为行动计划。成效需要用执行后的结果判断。", "验证办法 · 执行前记下预期结果，完成后对照实际结果，再把偏差补进下一稿。"];
-        return [source ? "已附来源，结论待核对。需要核实出处是否直接支持这段表述及其适用范围。"
-          : "待验证。当前依据是输入者的陈述，尚缺可独立核对的出处。",
-          "验证办法 · 围绕「" + short(lines[0], 50) + "」查找原始定义或实例，核对对象、时间和适用条件。"];
+          "即使观察到「" + condition[2] + "」，也不能反推「" + condition[1] + "」一定发生。"];
+        if (causal) return ["因果关系待验证。", ""];
+        if (/[？?]$/.test(claim.trim()) || /我(?:想|要|打算|发现|观察|试过|感觉|这次|今天|昨天)|今天|昨天|明天|这次|这一次|亲测|我的经验|准备|打算|计划|下一步/.test(claim)) {
+          return ["", ""];
+        }
+        return [source ? "已附来源，待核实。" : "待核实。", ""];
       }
 
       function selectedVersion() {
@@ -2212,12 +2264,17 @@
       function organize(claim, label, source = "", parent = null) {
         const [judgment, inference] = assess(claim, source);
         const ref = claim ? candidates({ title: "", text: claim })[0] ?? null : null;
-        const related = ref ? "库内关联 · 《" + findNote(ref.id).title + "》\n“" +
-          ref.quote + "”\n" + ref.step + "\n适用条件 · " + ref.limit : "";
+        const related = ref ? "相关笔记《" + findNote(ref.id).title + "》\n“" + ref.quote + "”" : "";
         return { claim: claim || (data.draft.photo ? "已保留一张画面。" : "已保留一段原声。"),
-          judgment, extension: [inference, related].filter(Boolean).join("\n\n"), ref, source, label, parent };
+          presentation: "concise", judgment, extension: [inference, related].filter(Boolean).join("\n\n"), ref, source, label, parent };
       }
       function versionText(v) {
+        if (v.presentation === "concise") {
+          if (v.judgment === "待核实。" || v.judgment === "已附来源，待核实。") {
+            return [v.claim, v.judgment, v.extension].filter(Boolean).join("\n\n");
+          }
+          return [v.judgment, v.claim, v.extension].filter(Boolean).join("\n\n");
+        }
         return ["合理性判断\n" + v.judgment, "整理稿\n" + v.claim,
           v.extension && "延伸\n" + v.extension].filter(Boolean).join("\n\n");
       }
@@ -2227,15 +2284,25 @@
           (i === d.selected ? " selected" : "") + ">V" + (i + 1) + " · " + safe(v.label) + "</option>").join("");
       }
       function restoreFeedback() {
-        const d = data.draft;
-        if (selectedVersion() && d.review) Object.assign(rig, {
-          input: d.photo ? "eye" : "ear", editing: true, panel: false, mouth: true, phase: "ready"
-        });
+        const reviewed = !!selectedVersion() && data.draft.review;
+        let slots = data.equipment;
+        try { slots = JSON.parse(localStorage.getItem(slotKey)) ?? slots; } catch {}
+        if (slots && ["", "ear", "eye"].includes(slots.input) && typeof slots.mouth === "boolean") {
+          rig.input = slots.input;
+          rig.mouth = slots.mouth;
+        } else if (reviewed) {
+          rig.input = data.draft.photo ? "eye" : "ear";
+          rig.mouth = true;
+          rememberSlots();
+        }
+        rig.editing = !!rig.input && hasMaterial();
+        rig.panel = false;
+        rig.phase = reviewed && rig.mouth ? "ready" : "idle";
       }
       function reviseWithEar() {
         const d = data.draft, v = selectedVersion();
         if (!v || rig.phase !== "ready") return;
-        Object.assign(rig, { input: "ear", editing: true, panel: false });
+        rig.panel = false;
         draw();
         const mode = d.revisionMode || "add";
         modal("二耳修订 · 基于 V" + (d.selected + 1),
@@ -2319,7 +2386,7 @@
         const v = selectedVersion(), claim = $("#claimEdit").value.trim();
         const judgment = $("#judgeEdit").value.trim(), extension = $("#extendEdit").value.trim(),
           source = $("#draftSource").value.trim();
-        if (!claim || !judgment) { toast("请保留整理稿和合理性判断"); return false; }
+        if (!claim) { toast("请保留整理稿正文"); return false; }
         if (claim === v.claim && judgment === v.judgment && extension === v.extension && source === v.source)
           { if (use && !switching) close(); else if (!switching) toast("当前已是这一版"); return true; }
         rememberVersion({ ...v, claim, judgment, extension, source, ref: extension === v.extension ? v.ref : null,
@@ -2370,8 +2437,8 @@
         if (!hit || !v) return;
         const citation = "维基百科《" + hit.title + "》 " + hit.url;
         rememberVersion({ ...v, label: "资料扩展", parent: data.draft.selected,
-          judgment: v.judgment.startsWith("待验证。当前依据是输入者的陈述")
-            ? "待验证。已附相关公开条目，仍需核对摘录是否支持本稿的具体表述。" : v.judgment,
+          judgment: v.judgment === "待核实。" || v.judgment.startsWith("待验证。当前依据是输入者的陈述")
+            ? "已附来源，待核实。" : v.judgment,
           extension: [v.extension, "公开资料摘录 · 《" + hit.title + "》\n" + hit.extract].filter(Boolean).join("\n\n"),
           source: [v.source, citation].filter(Boolean).join("\n") });
         close(); playVersion();
@@ -2420,18 +2487,27 @@
         if (version !== rig.generation) return;
         rig.phase = "speaking";
         draw();
-        await pause(290);
-        for (const chunk of feedbackText().match(/[\s\S]{1,6}/gu) || []) {
+        const letters = Array.from(feedbackText());
+        // Batch long drafts so the animation never holds the full text for long.
+        const stride = Math.max(4, Math.ceil(letters.length / 45));
+        for (let i = 0; i < letters.length; i += stride) {
           if (version !== rig.generation) return;
+          const chunk = letters.slice(i, i + stride).join("");
           rig.words += chunk;
           const box = $(".scriptbox");
           if (box) {
-            const w = document.createElement("span");
-            w.className = "words";
-            w.textContent = chunk;
-            box.append(w);
+            if (box.lastChild?.nodeType === Node.TEXT_NODE) box.lastChild.appendData(chunk);
+            else box.append(chunk);
           }
-          await pause(68);
+          const actor = $(".mouth-actor"), syllable = chunk.match(/[\p{L}\p{N}]/u);
+          if (actor && syllable && i % (stride * 3) === 0) {
+            const letter = document.createElement("span");
+            letter.className = "mouth-syllable";
+            letter.textContent = syllable[0];
+            actor.querySelector(".mouth-syllable")?.remove();
+            actor.append(letter);
+          }
+          await pause(85);
         }
         if (version === rig.generation) {
           rig.phase = "ready";
@@ -2557,25 +2633,88 @@
           .toLocaleLowerCase()
           .includes(q.toLocaleLowerCase().trim());
       }
+      function ideaBody(n) {
+        // Older versions saved the whole review sheet in text. Extract its
+        // confirmed paragraph; free-form edits and older plain notes pass through.
+        const body = n.text.trim();
+        if (n.selectedVersion && body.startsWith("合理性判断\n")) {
+          const draft = body.match(/\n\n整理稿\n([\s\S]+?)(?:\n\n延伸\n|$)/u);
+          if (draft) return draft[1].trim();
+        }
+        return body || n.summary || n.raw || n.title;
+      }
+      function ideaCard(n) {
+        const lit = n.lit === true;
+        return '<article class="idea-card' + (lit ? ' is-lit' : '') + '">' +
+          '<button class="idea-light" data-act="lightIdea" data-id="' + safe(n.id) +
+          '" aria-label="标记灵感已落实" aria-pressed="' + lit + '" title="' +
+          (lit ? "撤销点亮" : "落实后点亮") + '">' + icon("idea") +
+          (lit ? "已点亮" : "点亮") + '</button>' +
+          btn("note", "<span>" + safe(ideaBody(n)) + "</span>", "idea-copy", n.id) + "</article>";
+      }
+      let ideaChimeContext;
+      async function prepareIdeaChime() {
+        try {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!Audio) return;
+          ideaChimeContext ??= new Audio();
+          if (ideaChimeContext.state === "suspended") {
+            await ideaChimeContext.resume();
+          }
+          return ideaChimeContext;
+        } catch { /* Visual confirmation remains available. */ }
+      }
+      function playIdeaChime(audio) {
+        if (!audio || audio.state !== "running") return;
+        const start = audio.currentTime;
+        for (const [pitch, delay] of [[784, 0], [1174.66, .075]]) {
+          const tone = audio.createOscillator(), gain = audio.createGain();
+          const at = start + delay;
+          tone.type = "sine";
+          tone.frequency.value = pitch;
+          gain.gain.setValueAtTime(.0001, at);
+          gain.gain.exponentialRampToValueAtTime(.075, at + .009);
+          gain.gain.exponentialRampToValueAtTime(.0001, at + .34);
+          tone.connect(gain).connect(audio.destination);
+          tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+          tone.start(at); tone.stop(at + .35);
+        }
+      }
+      async function toggleIdeaLight(id, button) {
+        const idea = findNote(id);
+        if (!idea || idea.kind !== "idea") return;
+        const lit = idea.lit !== true;
+        // Unlock sound on the gesture, play only once the state is saved.
+        const audio = lit && prepareIdeaChime();
+        await change((state) => {
+          const item = state.notes.find(n => n.id === id);
+          item.lit = lit; item.updated = stamp();
+        }, () => {
+          const card = button.closest(".idea-card");
+          if (card?.isConnected) {
+            card.classList.toggle("is-lit", lit);
+            card.classList.toggle("idea-spark", lit);
+            button.setAttribute("aria-pressed", String(lit));
+            button.title = lit ? "撤销点亮" : "落实后点亮";
+            button.lastChild.textContent = lit ? "已点亮" : "点亮";
+          }
+          toast(lit ? "灵感已点亮" : "已撤销点亮");
+          if (lit) audio.then(ctx => {
+            if (findNote(id)?.lit) playIdeaChime(ctx);
+          }).catch(() => {});
+        });
+      }
       function card(n) {
         return (
-          '<article class="card ' +
-          (n.kind === "idea" ? "idea" : "") +
-          '"><button class="open" data-act="note" data-id="' +
+          '<article class="card"><button class="open" data-act="note" data-id="' +
           safe(n.id) +
           '"><strong>' +
           safe(n.title) +
           '</strong><p class="excerpt">' +
           safe(n.text) +
           '</p></button><div class="meta"><small>' +
-          safe(
-            n.kind === "idea" ? when(n.updated) : dirPath(n.dir) || "待归档",
-          ) +
-          "</small>" +
-          (n.kind === "idea"
-            ? btn("associate", icon("link") + " 联想", "textbtn", n.id)
-            : "") +
-          "</div></article>"
+          safe(dirPath(n.dir) || "待归档") +
+          "</small></div></article>"
         );
       }
       function ideas() {
@@ -2603,7 +2742,7 @@
         return (
           active()
             .filter((n) => n.kind === "idea" && matches(n, ideaQuery))
-            .map(card)
+            .map(ideaCard)
             .join("") || empty("search", "没有找到灵感", "换个关键词再试。")
         );
       }
@@ -2778,7 +2917,7 @@
         }
         const v = selectedVersion();
         if (!v) return toast("请先选择整理稿版本");
-        const text = versionText(v);
+        const text = kind === "idea" ? v.claim : versionText(v);
         const n = {
           id: uid(),
           kind,
@@ -2816,16 +2955,17 @@
         const n = findNote(id);
         if (!n) return;
         const ds = dirs();
+        const isIdea = n.kind === "idea";
+        const bodyField = label(isIdea ? "灵感内容" : "确认稿",
+          '<textarea id="bodyEdit">' + safe(isIdea ? ideaBody(n) : n.text) + "</textarea>");
         modal(
-          n.kind === "idea" ? "灵感详情" : "知识详情",
-          label(
+          isIdea ? "灵感详情" : "知识详情",
+          (isIdea ? bodyField + "<details><summary>原文与资料</summary>" : "") +
+            label(
             "标题",
             '<input id="titleEdit" value="' + safe(n.title) + '">',
           ) +
-            label(
-              "确认稿",
-              '<textarea id="bodyEdit">' + safe(n.text) + "</textarea>",
-            ) +
+            (isIdea ? "" : bodyField) +
             label(
               "来源",
               '<input id="sourceEdit" value="' +
@@ -2884,7 +3024,7 @@
                       '<div class="note">' +
                       (src
                         ? btn("note", safe(src.title), "textbtn", r.id)
-                        : "来源在恢复区") +
+                        : "导入或恢复来源后可查看") +
                       '<p class="wrap">' +
                       safe(r.quote) +
                       "</p><p>" +
@@ -2894,7 +3034,9 @@
                   })
                   .join("")
               : "") +
+            (isIdea ? "</details>" : "") +
             '<div class="sectionhead actions">' +
+            (isIdea ? btn("associate", icon("link") + " 联想", "btn", id) : "") +
             btn("trashNote", "移入恢复区", "btn danger", id) +
             btn("saveEdit", "保存修改", "btn primary", id) +
             "</div>",
@@ -2976,35 +3118,29 @@
         {
           terms: ["对照", "盲测", "比较", "评测", "评估", "实验", "验证"],
           method: /对照|盲测|控制变量|同一.*比较/,
-          step: "选两个方案，在同一个例子上按出处中的方法比较一次。",
-          limit: "需要可比较的对象和一致的评价标准。",
         },
         {
           terms: ["检索", "搜索", "找回", "目录", "归档", "知识库"],
           method: /关键词|索引|交叉链接|标签|目录树/,
-          step: "挑一个难找的条目，用出处中的组织方法再找一次，记下检索路径。",
-          limit: "先确认两边的条目结构和检索目标相近。",
         },
         {
           terms: ["复盘", "学习", "记忆", "复习", "复述"],
           method: /间隔|复述|回忆|错题|自测/,
-          step: "从灵感中选一个概念，按照出处中的方法做一次回顾，记下漏掉的要点。",
-          limit: "需要可回查的材料来核对结果。",
         },
         {
           terms: ["访谈", "需求", "用户", "产品"],
           method: /访谈|开放式提问|原型测试/,
-          step: "围绕灵感中的一个假设，照着出处中的做法收集一条实际反馈。",
-          limit: "单个反馈只能用于调整下一次验证。",
         },
       ];
       function candidates(n) {
         const context = n.title + " " + n.text,
           found = [];
         for (const m of methods) {
-          if (!m.terms.some((t) => context.includes(t))) continue;
+          const topic = m.terms.find((t) => context.includes(t));
+          if (!topic) continue;
           for (const k of active().filter((x) => x.kind === "note" && x.dir)) {
-            const quote = k.text
+            const mainText = k.summary && k.text.includes(k.summary) ? k.summary : k.text;
+            const quote = mainText
               .split(/(?<=[。！？.!?])|\n/u)
               .map((s) => s.trim())
               .find((s) => s.length >= 6 && m.method.test(s));
@@ -3012,8 +3148,7 @@
               found.push({
                 id: k.id,
                 quote: short(quote, 220),
-                step: m.step,
-                limit: m.limit,
+                step: "「" + topic + "」关联到笔记里的「" + quote.match(m.method)[0] + "」。",
               });
           }
         }
@@ -3025,7 +3160,7 @@
         const hits = candidates(n);
         modal(
           "二脑 · 有出处的联想",
-          '<p class="fine">基于本机已归档知识的方法匹配</p><p class="quote">' +
+          '<p class="quote">' +
             safe(n.title) +
             "</p>" +
             (hits.length
@@ -3038,8 +3173,6 @@
                       safe(h.quote) +
                       "</p><p>" +
                       safe(h.step) +
-                      '</p><p class="note">' +
-                      safe(h.limit) +
                       '</p><div class="actions">' +
                       btn("note", "查看出处", "btn", h.id) +
                       '<button class="btn primary" data-act="adopt" data-id="' +
@@ -3053,11 +3186,7 @@
                       "</button></div></article>",
                   )
                   .join("")
-              : empty(
-                  "link",
-                  "暂时没有找到可用联想",
-                  "先归档一条写明具体做法的旧知识，再回来试试。",
-                )),
+              : '<p class="note">已归档知识中暂无匹配的做法。</p>'),
         );
       }
       function folderDialog(act) {
@@ -3125,18 +3254,62 @@
       function settings() {
         modal(
           "设置与数据",
-          '<div class="stack"><p>笔记和录音保存在当前浏览器。换手机或清除浏览器数据前，请先导出备份。</p>' +
-            btn("backup", "导出完整备份（JSON）") +
-            btn("import", "从备份恢复") +
-            '<input type="file" id="importFile" accept=".json,application/json" hidden>' +
-            btn("markdown", "导出已归档知识（Markdown ZIP）") +
+          '<div class="transfer">' +
+            btn("aiExport", icon("note") + "<span><b>导出给电脑 AI</b><small>全部已存知识 · 一份 Markdown</small></span>", "ai-export") +
+            '<section><h3>换设备 · 导出网站数据</h3><div class="transfer-grid">' +
+            btn("libraryExport", icon("lib") + "知识库", "transfer-card", "note") +
+            btn("libraryExport", icon("idea") + "灵感库", "transfer-card gold", "idea") +
+            btn("libraryExport", icon("link") + "两库一起", "transfer-card mint", "both") +
+            "</div>" + btn("import", "导入迁移包或备份", "btn transfer-import") +
+            '<input type="file" id="importFile" accept=".json,application/json" hidden></section>' +
+            '<details class="transfer-other"><summary>更多备份与设置</summary><div class="stack">' +
+            btn("backup", "完整备份（含草稿与恢复区）") +
+            btn("markdown", "导出 Obsidian 文件夹（ZIP）") +
             btn("recovery", "打开恢复区") +
-            btn(
-              "motion",
-              "界面动效 · " + (data.still ? "已关闭" : "跟随系统"),
-            ) +
-            '<p class="note">身外身 · 手机网页第一版<br>二脑以原文和本机归档知识整理反馈。二耳收文字与录音，二眼收画面。网页录音保留原声，文字听写可使用手机键盘的麦克风。电脑端可将导出的 Markdown 文件夹作为 Obsidian 库打开。</p></div>',
+            btn("motion", "界面动效 · " + (data.still ? "已关闭" : "跟随系统")) +
+            "</div></details></div>",
         );
+      }
+      const libraryNames = { note: "知识库", idea: "灵感库", both: "知识库与灵感库" };
+      const libraryFormat = "shenwaishen-libraries-1";
+      function exportLibrary(scope) {
+        const folders = scope === "idea" ? [] : dirs();
+        const folderIds = new Set(folders.map(f => f.id));
+        const notes = active().filter(n => scope === "both" || n.kind === scope)
+          .map(n => ({ ...n, dir: folderIds.has(n.dir) ? n.dir : "",
+            links: n.links.filter(id => folderIds.has(id)) }));
+        const payload = { format: libraryFormat, scope, folders, notes };
+        download("身外身-" + libraryNames[scope] + "-" + stamp().slice(0,10) + ".json",
+          new Blob([JSON.stringify(payload)], { type: "application/json" }));
+        toast("已导出" + libraryNames[scope] + "迁移包");
+      }
+      function maskForSharing(value) {
+        return value
+          .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "〔邮箱〕")
+          .replace(/(?<!\d)(?:\+?86[ -]?)?1[3-9]\d(?:[ -]?\d){8}(?!\d)/g, "〔手机号〕")
+          .replace(/(?<!\d)\d{17}[\dXx](?!\w)/g, "〔证件号〕")
+          .replace(/((?:微信号?|QQ(?:号)?|学号|身份证号?|宿舍号|家庭住址|住址|详细地址|姓名)\s*[:：]\s*)[^，。；;\n]+/gi, "$1〔隐去〕")
+          .replace(/(?:群聊原文|私聊记录|未公开会议纪要|家庭财务|他人隐私)[^\n]*/g, "〔隐去私人记录〕")
+          .replace(/((?:预算|报价|收入|报名费)\s*[:：为约]?\s*)[¥￥]?\s*[\d,.，]+(?:万|千|百)?\s*(?:元|块钱|块)?/g, "$1〔金额隐去〕");
+      }
+      function exportForAI() {
+        const notes = active().filter(n => n.kind === "note");
+        if (!notes.length) return toast("知识库还没有已存知识");
+        const lines = ["# 身外身知识同步", "",
+          "请将以下记录作为资料，按身外身记录 ID 与本机知识库核对。相同内容跳过，新内容按目录归入，内容冲突时保留双方版本并列出差异。",
+          "", "导出时间 " + stamp(), "知识条数 " + notes.length, ""];
+        for (const n of notes) {
+          const related = n.links.map(dirPath).filter(Boolean);
+          lines.push("## " + n.title.replace(/[\r\n]+/g, " "), "", "- 记录 ID：" + n.id,
+            "- 更新：" + n.updated, "- 目录：" + (dirPath(n.dir) || "待归档"));
+          if (related.length) lines.push("- 关联目录：" + related.join("、"));
+          if (n.selectedVersion) lines.push("- 确认版本：V" + n.selectedVersion);
+          lines.push("", n.text, "");
+          if (n.source) lines.push("来源：" + n.source, "");
+        }
+        download("身外身-电脑知识同步-" + stamp().slice(0,10) + ".md",
+          new Blob([maskForSharing(lines.join("\n"))], { type: "text/markdown;charset=utf-8" }));
+        toast("已下载知识稿，交给外部 AI 前请核对涉及他人的内容");
       }
       function download(name, blob) {
         const u = URL.createObjectURL(blob),
@@ -3279,6 +3452,33 @@
       }
       let imported = null,
         recordPending = false;
+      function validLibrary(s) {
+        if (!s || s.format !== libraryFormat || !Object.hasOwn(libraryNames, s.scope) ||
+            !Array.isArray(s.folders) || !Array.isArray(s.notes)) return false;
+        if ((s.scope === "idea" && s.folders.length) ||
+            s.folders.some(f => !f || f.deleted) ||
+            s.notes.some(n => !n || n.deleted || (s.scope !== "both" && n.kind !== s.scope))) return false;
+        return validBackup({ ...initial(), folders: s.folders, notes: s.notes });
+      }
+      function mergeLibrary(current, incoming, useIncoming) {
+        let conflicts = 0, added = 0;
+        function mergeById(local, imported) {
+          const indexed = new Map(local.map(entry => [entry.id, entry]));
+          const updates = new Map(), fresh = [];
+          for (const item of imported) {
+            const previous = indexed.get(item.id);
+            if (!previous) { fresh.push(item); added++; continue; }
+            if (previous.kind !== item.kind) throw Error("记录 ID 类型冲突，已保留本机数据");
+            if (JSON.stringify(previous) === JSON.stringify(item)) continue;
+            conflicts++;
+            if (useIncoming) updates.set(item.id, item);
+          }
+          return [...fresh, ...local.map(item => updates.get(item.id) || item)];
+        }
+        const notes = mergeById(current.notes, incoming.notes);
+        const folders = mergeById(current.folders, incoming.folders);
+        return { notes, folders, conflicts, added };
+      }
       const validPhoto = (p) =>
         p === undefined ||
         p === "" ||
@@ -3371,8 +3571,23 @@
       }
       async function readImport(file) {
         if (!file) return;
+        imported = null;
         try {
           const s = JSON.parse(await file.text());
+          if (s?.format === libraryFormat) {
+            if (!validLibrary(s)) throw Error();
+            const plan = mergeLibrary(data, s, false);
+            imported = s;
+            modal("导入" + libraryNames[s.scope],
+              "<p>迁移包含 " + s.notes.length + " 条记录" +
+              (s.scope === "idea" ? "" : "和 " + s.folders.length + " 个目录") + "。</p>" +
+              '<p class="note">新增 ' + plan.added + " 项，同 ID 内容有差异 " + plan.conflicts +
+              ' 项。已有的其他内容保留。</p><div class="stack">' +
+              (plan.conflicts ? btn("mergeLibraries", "保留本机冲突项", "btn primary", "local") +
+                btn("mergeLibraries", "采用迁移包冲突项", "btn", "incoming") :
+                btn("mergeLibraries", "确认合并", "btn primary", "local")) + "</div>");
+            return;
+          }
           if (!validBackup(s)) throw Error();
           imported = s;
           modal(
@@ -3709,8 +3924,11 @@
             detail(id);
             break;
           case "saveEdit": {
+            const existing = findNote(id);
+            const editedBody = $("#bodyEdit").value.trim();
             const title = $("#titleEdit").value.trim(),
-              text = $("#bodyEdit").value.trim(),
+              text = existing.kind === "idea" && editedBody === ideaBody(existing)
+                ? existing.text : editedBody,
               source = $("#sourceEdit").value.trim(),
               dir = $("#editDir")?.value || "",
               links = $$("input[name=linked]:checked")
@@ -3882,6 +4100,9 @@
           case "associate":
             associate(id);
             break;
+          case "lightIdea":
+            await toggleIdeaLight(id, el);
+            break;
           case "adopt": {
             const hit = candidates(findNote(id)).find(
               (h) => h.id === el.dataset.src,
@@ -3922,6 +4143,34 @@
               new Blob([JSON.stringify(data)], { type: "application/json" }),
             );
             break;
+          case "libraryExport":
+            exportLibrary(id);
+            break;
+          case "aiExport":
+            exportForAI();
+            break;
+          case "mergeLibraries": {
+            if (!imported || !validLibrary(imported)) return;
+            const pack = imported;
+            await change(s => {
+              const result = mergeLibrary(s, pack, id === "incoming");
+              const merged = { ...s, folders: result.folders, notes: result.notes };
+              if (!validBackup(merged)) throw Error("目录或记录 ID 冲突，无法按此方式合并");
+              const incomingIds = new Set(pack.notes.map(n => n.id));
+              const foldersById = new Map(result.folders.map(f => [f.id, f]));
+              for (const n of result.notes) {
+                if (!incomingIds.has(n.id) || n.deleted) continue;
+                for (let dir = n.dir; dir; dir = foldersById.get(dir).parent) {
+                  if (foldersById.get(dir).deleted) throw Error("目标目录在恢复区，请先恢复目录或采用迁移包冲突项");
+                }
+              }
+              s.folders = result.folders;
+              s.notes = result.notes;
+            }, () => {
+              imported = null; close(); draw(); toast(libraryNames[pack.scope] + "已合并");
+            });
+            break;
+          }
           case "import":
             $("#importFile").click();
             break;
